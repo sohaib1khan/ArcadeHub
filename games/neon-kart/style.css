@@ -1,0 +1,178 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  --neon-cyan: #00f5ff;
+  --neon-mag: #ff00aa;
+  --neon-lime: #a8ff3e;
+  --panel: rgba(8, 4, 24, 0.92);
+  --text: #e8f4ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 0, 170, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 40% at 80% 100%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0618 0%, #030208 100%);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.shell { width: min(820px, 100vw); padding: 0.5rem 0.65rem 0.85rem; }
+.stage { position: relative; }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid rgba(0, 245, 255, 0.45);
+  border-radius: 12px;
+  box-shadow:
+    0 0 40px rgba(0, 245, 255, 0.2),
+    0 16px 48px rgba(0, 0, 0, 0.75);
+  background: #050510;
+  touch-action: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  background: var(--panel);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+.overlay.hidden { display: none; }
+.overlay h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  letter-spacing: 0.06em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 24px rgba(0, 245, 255, 0.65), 0 0 48px rgba(255, 0, 170, 0.35);
+}
+.tagline { margin: 0; font-size: 0.9rem; opacity: 0.85; color: var(--neon-lime); }
+.overlay-msg {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  max-width: 28rem;
+  line-height: 1.45;
+}
+.how-panel {
+  max-width: 32rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.how-panel.hidden { display: none; }
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+.menu-actions.hidden { display: none; }
+.action {
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+  border: 2px solid rgba(0, 245, 255, 0.5);
+  background: rgba(0, 40, 60, 0.7);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.action:hover { filter: brightness(1.15); }
+.action.glow {
+  border-color: var(--neon-mag);
+  box-shadow: 0 0 20px rgba(255, 0, 170, 0.45);
+  background: rgba(80, 0, 60, 0.65);
+}
+.action.ghost { background: transparent; opacity: 0.9; }
+.action.danger { border-color: rgba(255, 80, 120, 0.6); }
+.status {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.75;
+}
+.touch-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.touch-ui.hidden { display: none; }
+.touch-ui button {
+  pointer-events: auto;
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 245, 255, 0.65);
+  background: rgba(0, 20, 40, 0.78);
+  color: var(--neon-cyan);
+  font-weight: 800;
+  font-size: 0.75rem;
+  touch-action: manipulation;
+  user-select: none;
+  z-index: 4;
+}
+.touch-steer {
+  bottom: 12%;
+  width: 56px;
+  height: 56px;
+  font-size: 1.1rem;
+}
+.touch-steer.left { left: 4%; }
+.touch-steer.right { left: 14%; }
+.touch-gas {
+  right: 5%;
+  bottom: 10%;
+  width: 68px;
+  height: 68px;
+  border-color: var(--neon-lime);
+  color: var(--neon-lime);
+}
+.touch-brake {
+  right: 5%;
+  bottom: 28%;
+  width: 52px;
+  height: 52px;
+  font-size: 0.65rem;
+}
+.touch-drift {
+  right: 18%;
+  bottom: 10%;
+  width: 56px;
+  height: 56px;
+  border-color: var(--neon-mag);
+  color: var(--neon-mag);
+}
+.touch-item {
+  right: 18%;
+  bottom: 24%;
+  width: 52px;
+  height: 52px;
+  font-size: 0.6rem;
+}
+/* Always visible — sandboxed play iframes rarely get keyboard focus. */
+.touch-ui:not(.hidden) {
+  display: block;
+}
+.touch-ui button {
+  opacity: 0.92;
+}
+.touch-ui button:hover,
+.touch-ui button:active {
+  opacity: 1;
+  filter: brightness(1.2);
+}

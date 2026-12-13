@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tide Spirits</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Tide Spirits</h1>
+          <p id="status" class="status" role="status">The atoll is waking…</p>
+        </div>
+        <div class="hud" aria-label="Atoll status">
+          <span id="hudRound">Round 1</span>
+          <span id="hudEnergy">Energy 1</span>
+          <span id="hudFear">Tidefear 0/14</span>
+          <span id="hudBlight">Blight 8</span>
+          <span id="hudAlly">Brine 1</span>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="board" width="960" height="540" aria-label="Marrow Atoll"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2>Tide Spirits</h2>
+            <p class="tag">Salt kings are landing on Marrow Atoll. Reed Lantern and Brine Warden hold the tide.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Rise</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Growth: tap a lit land to place Reed presence. Energy banks up to 10.</li>
+              <li>Play up to 2 rites. Tap a rite, then a legal land. Done skips the rest.</li>
+              <li>Washes push. Snares, fires, ripples, and floods destroy and raise Tidefear. Tidewall blocks a ravage.</li>
+              <li>Brine Warden grows and plays one rite of their own.</li>
+              <li>Invaders explore, build, then ravage. Unblocked ravages add blight. Sick lands spill.</li>
+              <li>Win at 14 Tidefear, a clear island, or by lasting 6 rounds. Lose at 0 blight.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenPause" class="panel" hidden>
+            <h2>Tide pause</h2>
+            <div class="menu-btns">
+              <button type="button" id="resumeBtn">Resume</button>
+              <button type="button" id="pauseHowBtn" class="ghost">How to play</button>
+              <button type="button" id="restartBtn" class="ghost">New tide</button>
+              <button type="button" id="pauseExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">The tide turns</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">New tide</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="dock">
+        <div id="log" class="log" aria-live="polite"></div>
+        <div id="rites" class="rites" aria-label="Rites"></div>
+        <div class="actions">
+          <button type="button" id="doneBtn">Done</button>
+          <button type="button" id="menuBtn" class="ghost">Menu</button>
+        </div>
+      </section>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

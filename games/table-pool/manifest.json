@@ -1,0 +1,41 @@
+{
+  "slug": "table-pool",
+  "name": "Table Pool",
+  "version": "1.1.1",
+  "description": "Pool with table options \u2014 sensitivity, cue skins, felt colors, 7/10/15 ball racks, and clear turn status vs the rack bot.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Aim / power",
+      "keyboard": "Drag from cue ball",
+      "touch": "Drag from cue ball"
+    },
+    {
+      "action": "Options",
+      "keyboard": "Open Table options",
+      "touch": "Same"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Drag backward from the white cue ball to aim; longer pull = more power.\nOpen Table options for sensitivity, cue style, felt color, and rack size (7 / 10 / 15).\nSolo: clear every object ball. VS Bot: sink a ball to keep your turn \u2014 miss and the bot shoots.\nThe turn card shows whose shot it is and the pocket tally.",
+  "resources": [
+    {
+      "title": "Pool (cue sports) \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pool_(cue_sports)",
+      "kind": "rules"
+    },
+    {
+      "title": "How to Play Pool \u2014 YouTube",
+      "url": "https://www.youtube.com/watch?v=wVlqeZ2q0z4",
+      "kind": "video"
+    }
+  ]
+}

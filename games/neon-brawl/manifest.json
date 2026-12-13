@@ -1,0 +1,34 @@
+{
+  "slug": "neon-brawl",
+  "name": "Neon Kombat",
+  "version": "1.1.1",
+  "description": "Mortal-arena fighter with finishers. Best of 3 \u2014 vs CPU, local couch, or online 1v1.",
+  "category": "fighting",
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "multiplayer": "realtime",
+  "serverRoom": "neon_brawl",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Move / jump / crouch",
+      "keyboard": "WASD or arrows",
+      "touch": "Left pad"
+    },
+    {
+      "action": "Light / heavy / block / special",
+      "keyboard": "J K L I (P2: 1 2 3 4)",
+      "touch": "Right buttons"
+    },
+    {
+      "action": "Finisher",
+      "keyboard": "Special near KO",
+      "touch": "Special"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1"
+}

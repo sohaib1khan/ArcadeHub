@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Godot Hello</title>
+    <!--
+      Real Godot 4 web exports drop index.html + *.js + *.wasm + *.pck here.
+      This sample mimics that shell and proves the Arcade SDK handshake works
+      the same way a Godot game would via JavaScript bridge / GDScript.
+    -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0d12; color: #f5f7fa; font-family: Arial, Helvetica, sans-serif; }
+      #canvas { display: block; width: 100%; height: min(70vh, 480px); background: #151925; border-bottom: 3px solid #22e4ff; }
+      main { padding: 1rem; max-width: 640px; margin: 0 auto; }
+      h1 { color: #ffe14d; margin: 0 0 0.5rem; }
+      .status { color: #c5cbe0; min-height: 1.5rem; }
+      button { min-height: 48px; padding: 0.5rem 1rem; border: 0; background: #22e4ff; color: #0b0d12; font-weight: 700; cursor: pointer; }
+      code { color: #22e4ff; }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" width="960" height="540" aria-label="Godot Hello stage"></canvas>
+    <main>
+      <h1>Godot Hello</h1>
+      <p id="status" class="status" role="status">Booting…</p>
+      <p><strong>This is a developer sample, not a full arcade game.</strong></p>
+      <p>
+        It stands in for a <strong>Godot 4 single-threaded web export</strong>.
+        Seeing your display name on the canvas means the Arcade SDK handshake worked —
+        replace these files with a real Godot export (<code>.js</code> / <code>.wasm</code> / <code>.pck</code>)
+        using the same <code>ArcadeSDK.init()</code> bridge. See the README Godot guide for packaging steps.
+      </p>
+      <p>
+        Want playable games right now? Exit and open <strong>Chess</strong>, <strong>Neon Kombat</strong>,
+        <strong>Card Clash</strong>, <strong>Table Pool</strong>, <strong>UNO Duel</strong>, or <strong>Dragon Duel</strong>.
+      </p>
+      <button type="button" id="exitBtn">Exit</button>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="godot-loader.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "slug": "pitch-soccer",
+  "name": "Pitch Soccer",
+  "version": "1.1.2",
+  "description": "Top-down mini soccer vs keeper + defender. Boost for explode hits \u2014 first to 3 or most goals in 90s.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Move",
+      "keyboard": "WASD / Arrow keys",
+      "touch": "On-screen joystick"
+    },
+    {
+      "action": "Kick",
+      "keyboard": "Space / J",
+      "touch": "Kick button"
+    },
+    {
+      "action": "Boost explode",
+      "keyboard": "Hold B",
+      "touch": "Hold Boost"
+    },
+    {
+      "action": "Sprint",
+      "keyboard": "Shift",
+      "touch": "Hold joystick edge"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Score more goals than the AI before 90 seconds (first to 3 ends early).\nMove with WASD or the stick; Kick / Space shoots toward the TOP goal.\nHold Boost (or B) to charge a burst \u2014 smash into the ball or an AI for an explode hit that blasts them away.\nBoost drains while active and recharges over time. Yellow keeper + red defender will fight back.\nAfter a goal, kickoff resets at center.",
+  "resources": [
+    {
+      "title": "Association football \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Association_football",
+      "kind": "rules"
+    },
+    {
+      "title": "Soccer rules for beginners \u2014 YouTube",
+      "url": "https://www.youtube.com/watch?v=MEgc3-60zao",
+      "kind": "video"
+    },
+    {
+      "title": "Football tactics \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Association_football_tactics_and_skills",
+      "kind": "guide"
+    }
+  ]
+}

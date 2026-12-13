@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Court Tennis</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Court Tennis</h1>
+          <p id="status" class="status">Starting…</p>
+        </div>
+        <div class="scoreboard">
+          <div class="side cpu"><span>CPU</span><strong id="cpuScore">0</strong></div>
+          <div class="vs">VS</div>
+          <div class="side you"><span>You</span><strong id="youScore">0</strong></div>
+        </div>
+      </header>
+      <canvas id="board" width="520" height="720" aria-label="Tennis court"></canvas>
+      <div class="actions">
+        <button type="button" id="serveBtn" class="action">Serve</button>
+        <button type="button" id="newBtn" class="action ghost">New Match</button>
+        <button type="button" id="exitBtn" class="action">Exit</button>
+      </div>
+      <p class="tip">A/D or drag to move · Space / Serve to start · First to 7</p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

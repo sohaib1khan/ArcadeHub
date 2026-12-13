@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkers</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <h1>Checkers</h1>
+      <p id="status" class="status" role="status">Starting…</p>
+      <div id="menu" class="menu">
+        <button type="button" data-mode="ai">vs Computer</button>
+        <button type="button" data-mode="quick">Quick Match</button>
+        <button type="button" data-mode="private">Private Room</button>
+        <label class="join">
+          Join code
+          <input id="codeInput" maxlength="16" autocomplete="off" />
+          <button type="button" data-mode="join">Join</button>
+        </label>
+      </div>
+      <p id="roomMeta" class="meta" hidden></p>
+      <div id="readyRow" class="actions" hidden>
+        <button type="button" id="readyBtn">Ready</button>
+        <button type="button" id="resignBtn" hidden>Resign</button>
+      </div>
+      <canvas id="board" width="480" height="480" aria-label="Checkers board"></canvas>
+      <div class="actions">
+        <button type="button" id="exitBtn">Exit</button>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "slug": "neon-kart",
+  "name": "Neon Kart Rally",
+  "version": "1.0.6",
+  "description": "Neon-soaked kart racing on a looping circuit. Auto-accel, drift for boost, grab powerups, beat three rivals over three laps.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Accelerate",
+      "keyboard": "Auto (W / Up boosts)",
+      "touch": "Auto / GAS"
+    },
+    {
+      "action": "Brake",
+      "keyboard": "S / Down",
+      "touch": "BRK pad"
+    },
+    {
+      "action": "Steer",
+      "keyboard": "A/D or \u2190/\u2192",
+      "touch": "\u25c0 \u25b6 or tap track sides"
+    },
+    {
+      "action": "Drift boost",
+      "keyboard": "Hold Shift while turning",
+      "touch": "DRIFT + steer"
+    },
+    {
+      "action": "Use item",
+      "keyboard": "E / Enter",
+      "touch": "ITEM button"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Race three laps on the Neon Loop vs Volt, Ember, and Glitch.\nYour kart auto-accelerates \u2014 steer with A/D, arrows, on-screen pads, or by clicking the left/right side of the track.\nHold BRK or S to slow. Hold Shift while turning to charge a drift boost.\nGrab crates for Nitro Pulse, Slime Patch, or Photon Shield \u2014 press E / ITEM to use.\nHigher place and faster time score bigger on the leaderboard.",
+  "resources": [
+    {
+      "title": "Kart racing \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kart_racing",
+      "kind": "rules"
+    },
+    {
+      "title": "Kart racing tips for beginners \u2014 YouTube",
+      "url": "https://www.youtube.com/watch?v=ZKL7CWJ1kB4",
+      "kind": "video"
+    },
+    {
+      "title": "Racing line \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Racing_line",
+      "kind": "guide"
+    }
+  ]
+}

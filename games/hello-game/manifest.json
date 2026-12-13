@@ -1,0 +1,23 @@
+{
+  "slug": "hello-game",
+  "name": "Hello Game",
+  "version": "1.0.1",
+  "description": "Tiny sample package that proves the Arcade SDK handshake.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Read player name",
+      "keyboard": "Automatic",
+      "touch": "Automatic"
+    }
+  ],
+  "hasAI": false,
+  "sdkVersion": "1"
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dragon Duel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Dragon Duel</h1>
+          <p id="status" class="status" role="status">Loading…</p>
+        </div>
+        <div id="hud" class="hud" hidden>
+          <div class="lp you">
+            <span class="lp-label">Your LP</span>
+            <strong id="youLp">4000</strong>
+          </div>
+          <div class="phase-pill" id="turnPill">Your turn</div>
+          <div class="lp foe">
+            <span class="lp-label">Rival LP</span>
+            <strong id="foeLp">4000</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="stage-wrap">
+        <canvas id="arena" width="1100" height="620" aria-label="Dragon Duel card field and arena"></canvas>
+
+        <div id="overlay" class="overlay" aria-live="polite">
+          <section id="screenMenu" class="panel">
+            <h2 class="logo">Dragon Duel</h2>
+            <p class="tag">Gate Cards first — then watch the champion destroy the loser.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Play</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn">Exit</button>
+            </div>
+          </section>
+
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Start with 4000 Life Points. Draw Gate Cards each turn.</li>
+              <li>Summon one monster to your field (ATK / DEF). End turn when ready.</li>
+              <li>On your turn, attack with your field monster. Higher ATK destroys the rival’s monster or deals damage to Life Points.</li>
+              <li>When a duelist’s LP hits zero, a short destroy clip plays automatically — no controls needed.</li>
+              <li>Original ArcadeHub rules — inspired by classic monster card duels.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">Victory</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="rematchBtn">Rematch</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="controls" class="controls" hidden>
+        <button type="button" id="drawBtn">Draw</button>
+        <button type="button" id="summonBtn" disabled>Summon selected</button>
+        <button type="button" id="attackBtn" disabled>Attack</button>
+        <button type="button" id="endBtn">End turn</button>
+        <button type="button" id="menuBtn" class="ghost">Menu</button>
+      </div>
+      <p id="hint" class="hint" hidden>Tap a card in your hand to select it, then Summon. Tap Attack when you have a field monster.</p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

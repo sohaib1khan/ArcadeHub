@@ -1,0 +1,51 @@
+{
+  "slug": "mosaic-plaza",
+  "name": "Mosaic Plaza",
+  "version": "1.0.2",
+  "description": "Draft colorful tiles from 3D factories, fill pattern rows, and snap them onto a plaza wall against a rival artisan.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Take a color",
+      "keyboard": "Click tiles in a factory or the center",
+      "touch": "Tap a tile group"
+    },
+    {
+      "action": "Place on a row",
+      "keyboard": "1\u20134 or click the row",
+      "touch": "Tap a pattern row"
+    },
+    {
+      "action": "Send to the floor",
+      "keyboard": "F or Floor",
+      "touch": "Tap Floor"
+    },
+    {
+      "action": "Cancel selection",
+      "keyboard": "Escape",
+      "touch": "Tap Cancel"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Each round, four factories hold four tiles. On your turn take every tile of one color from a single factory or from the center. Other colors in that factory move to the center. Taking from the center also gives you the Dawn token: you start the next round, and the token counts on the floor.\nPlace the tiles on a pattern row that is empty or already that color, still has room, and does not already show that color on the wall. Tiles that do not fit fall to the floor.\nWhen the factories and the center are empty, each full row moves one tile onto its matching wall cell and scores the connected line. Floor tiles subtract points.\nThe plaza closes when someone completes a wall row, after five rounds, or when the supply runs out. Bonuses: +2 for a complete row, +4 for a complete column, +6 if you place all four tiles of one color.",
+  "resources": [
+    {
+      "title": "Tile-laying games",
+      "url": "https://en.wikipedia.org/wiki/Tile-laying_game",
+      "kind": "guide"
+    },
+    {
+      "title": "Abstract strategy games",
+      "url": "https://en.wikipedia.org/wiki/Abstract_strategy_game",
+      "kind": "rules"
+    }
+  ]
+}

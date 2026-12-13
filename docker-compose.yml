@@ -1,0 +1,107 @@
+# ArcadeHub runs as three containers on one machine.
+# The only settings here are the database password and the host ports.
+# Everything else is managed from the web UI once later phases add it.
+
+name: arcadehub
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-arcade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-arcadehub}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    # The database is reachable from this machine only. The public site goes through Nginx.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-arcade} -d ${POSTGRES_DB:-arcadehub}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: app
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /data
+      WEB_ROOT: /app/web
+      # Passed as separate fields so a password can contain symbols.
+      # The app never prints these.
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-arcade}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-arcadehub}
+    volumes:
+      - arcade_data:/data
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+
+  game-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: game-server
+    environment:
+      NODE_ENV: production
+      PORT: "2567"
+      SECRETS_DIR: /data/secrets
+      INTERNAL_API_URL: http://app:3000
+    # Read-only view of the secrets directory. The game server must not be able
+    # to rewrite the keys the app generates.
+    volumes:
+      - type: volume
+        source: arcade_data
+        target: /data/secrets
+        read_only: true
+        volume:
+          subpath: secrets
+    ports:
+      - "${GAME_SERVER_PORT:-2567}:2567"
+    # The secrets directory is created by app on a fresh volume. This mount
+    # cannot attach until that directory exists.
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:2567/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  arcade_data:
+  pg_data:

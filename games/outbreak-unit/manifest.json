@@ -1,0 +1,61 @@
+{
+  "slug": "outbreak-unit",
+  "name": "Outbreak Unit",
+  "version": "1.0.2",
+  "description": "Co-op disease response on a 3D city grid. Treat blight cubes with AI allies, raise beacons, and cure Rust, Tide, and Violet before outbreaks overrun Grayharbor.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Move",
+      "keyboard": "Click a linked district",
+      "touch": "Tap a linked district"
+    },
+    {
+      "action": "Treat",
+      "keyboard": "T",
+      "touch": "Treat button"
+    },
+    {
+      "action": "Fly / charter",
+      "keyboard": "F, then C",
+      "touch": "Fly and Charter buttons"
+    },
+    {
+      "action": "Share a card",
+      "keyboard": "G, or tap an ally card",
+      "touch": "Give / tap ally card"
+    },
+    {
+      "action": "End turn",
+      "keyboard": "E or Enter",
+      "touch": "End turn"
+    },
+    {
+      "action": "Menu",
+      "keyboard": "Escape",
+      "touch": "Menu"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "You are the Field Medic. Route Scout and Lab Clerk act with you.\nWalk between linked districts. Treat removes every cube in your district; allies remove one.\nSelect a card and Fly to that district, or Charter (discard the card for the district you are standing in, then tap any other district).\nBuild a beacon by discarding the card for your current district. At a beacon, Cure Rust, Tide, or Violet. You and the Scout need 4 matching cards. The Clerk needs 3.\nCuring a strain clears it from the map. Stand with an ally to give or take cards.\nYou have 4 actions, then draw 2. Each ally takes 2 actions. Then blight spreads. A district with 3 cubes outbreaks into neighbors.\nWin by curing all three strains. Lose at 6 outbreaks, if a strain's markers run out, or if the deck empties.",
+  "resources": [
+    {
+      "title": "Cooperative board game \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_board_game",
+      "kind": "guide"
+    },
+    {
+      "title": "Epidemic model \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Epidemic_model",
+      "kind": "rules"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "quest-town",
+  "name": "Quest Town",
+  "version": "1.2.1",
+  "description": "Explore a lively shared town \u2014 bakery, forge, healer, and gate quests. Overlay menus for missions, bag, and chat.",
+  "category": "adventure",
+  "players": {
+    "min": 1,
+    "max": 10
+  },
+  "multiplayer": "realtime",
+  "serverRoom": "quest_town",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Move",
+      "keyboard": "WASD / arrows",
+      "touch": "Virtual pad"
+    },
+    {
+      "action": "Talk / collect",
+      "keyboard": "E / Space",
+      "touch": "Action button"
+    },
+    {
+      "action": "Menus",
+      "keyboard": "Esc menu \u00b7 M missions \u00b7 I bag",
+      "touch": "HUD buttons"
+    }
+  ],
+  "hasAI": false,
+  "sdkVersion": "1",
+  "howTo": "Move with WASD. Press E near townsfolk or glowing pickups.\nUse Menu / Missions / Bag on the top bar (no right sidebar).\nChain of small jobs: mayor \u2192 herbs \u2192 healer, forge scrap, bakery berries, then the gate guard.\nChat is inside Menu. Progress saves automatically.",
+  "resources": [
+    {
+      "title": "Quest design basics",
+      "url": "https://en.wikipedia.org/wiki/Quest_(video_gaming)",
+      "kind": "guide"
+    },
+    {
+      "title": "Top-down RPG movement tips",
+      "url": "https://www.youtube.com/watch?v=G8X0o8qZ1nE",
+      "kind": "video"
+    }
+  ]
+}

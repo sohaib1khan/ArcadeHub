@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Neon Kart Rally</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <div class="stage">
+        <canvas id="game" width="800" height="480" aria-label="Neon Kart Rally race"></canvas>
+        <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+          <h1 id="menuTitle">Neon Kart Rally</h1>
+          <p class="tagline">Three laps · four racers · one neon night</p>
+          <p id="overlayMsg" class="overlay-msg"></p>
+          <div id="howPanel" class="how-panel hidden">
+            <p>Kart <strong>auto-accelerates</strong>. Steer with A/D, arrows, on-screen ◀ ▶, or click the left/right side of the track.</p>
+            <p>Hold <strong>BRK</strong> / S to slow. Hold <strong>Shift</strong> + turn to drift-charge a boost. Press <strong>E</strong> / ITEM for powerups.</p>
+            <p>Beat Volt, Ember, and Glitch across three laps. Faster times and higher place score bigger on the leaderboard.</p>
+          </div>
+          <nav id="mainMenu" class="menu-actions">
+            <button type="button" id="raceBtn" class="action glow">Race</button>
+            <button type="button" id="howBtn" class="action ghost">How to Play</button>
+            <button type="button" id="exitBtn" class="action danger">Exit</button>
+          </nav>
+          <nav id="pauseMenu" class="menu-actions hidden">
+            <button type="button" id="resumeBtn" class="action">Resume</button>
+            <button type="button" id="restartBtn" class="action">Restart</button>
+            <button type="button" id="pauseHowBtn" class="action ghost">How to Play</button>
+            <button type="button" id="pauseExitBtn" class="action danger">Exit</button>
+          </nav>
+        </div>
+        <div id="touchUi" class="touch-ui hidden" aria-hidden="true">
+          <button type="button" class="touch-steer left" data-steer="-1">◀</button>
+          <button type="button" class="touch-steer right" data-steer="1">▶</button>
+          <button type="button" class="touch-gas" data-gas="1">GAS</button>
+          <button type="button" class="touch-brake" data-gas="-1">BRK</button>
+          <button type="button" class="touch-drift" data-drift="1">DRIFT</button>
+          <button type="button" class="touch-item" data-item="1">ITEM</button>
+        </div>
+      </div>
+      <p id="status" class="status">Loading…</p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

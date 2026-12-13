@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card Clash</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>Card Clash</h1>
+        <p id="status" class="status" role="status">Ready when you are.</p>
+      </header>
+
+      <section class="scoreboard" aria-live="polite">
+        <div class="score you"><span>You</span><strong id="youScore">0</strong></div>
+        <div class="pot"><span>Pot</span><strong id="potCount">0</strong></div>
+        <div class="score house"><span>House</span><strong id="houseScore">0</strong></div>
+      </section>
+
+      <section class="table" aria-label="Card table">
+        <div class="seat you-seat">
+          <div class="deck" id="youDeck" aria-hidden="true"></div>
+          <div class="slot">
+            <div id="youCard" class="card empty" data-side="back"></div>
+          </div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="seat house-seat">
+          <div class="slot">
+            <div id="houseCard" class="card empty" data-side="back"></div>
+          </div>
+          <div class="deck" id="houseDeck" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <p id="banner" class="banner" hidden></p>
+
+      <div class="actions">
+        <button type="button" id="dealBtn">Deal</button>
+        <button type="button" id="newBtn" class="ghost">New Match</button>
+        <button type="button" id="exitBtn" class="ghost">Exit</button>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

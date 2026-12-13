@@ -1,0 +1,6 @@
+# Secret scan before each commit.
+# Install once with: pnpm hooks:install
+pre-commit:
+  jobs:
+    - name: gitleaks
+      run: bash scripts/scan-secrets.sh --staged

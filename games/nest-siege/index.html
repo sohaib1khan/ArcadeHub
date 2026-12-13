@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nest Siege</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Nest Siege</h1>
+          <p id="status" class="status" role="status">Loading…</p>
+        </div>
+        <div id="hud" class="hud">
+          <span id="hudScore">SCORE 0</span>
+          <span id="hudBirds">BIRDS 3</span>
+          <span id="hudStage">STG 1</span>
+        </div>
+      </header>
+
+      <div class="stage-wrap">
+        <canvas id="field" width="960" height="540" aria-label="Nest Siege battlefield"></canvas>
+
+        <div id="overlay" class="overlay active" aria-live="polite">
+          <section id="screenMenu" class="panel">
+            <h2 class="logo">Nest Siege</h2>
+            <p class="tag">Fling sparrows. Topple towers. Evict the grubs.</p>
+            <p class="story">
+              Greedy <strong>grubs</strong> stole the orchard scrap. Pull the slingshot, launch your flock, and flatten every bunker.
+            </p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Play</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn">Exit</button>
+            </div>
+          </section>
+
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Drag from the slingshot to aim, release to launch.</li>
+              <li>Destroy every green grub by collapsing the fort around them.</li>
+              <li>Yellow darts: tap / Space mid-flight for a turbo burst.</li>
+              <li>Leftover birds after a clear grant bonus points.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">Stage clear!</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="nextBtn">Next stage</button>
+              <button type="button" id="againBtn" class="ghost">Replay</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

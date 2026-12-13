@@ -1,0 +1,51 @@
+{
+  "slug": "twin-cockpit",
+  "name": "Twin Cockpit",
+  "version": "1.0.2",
+  "description": "Share a 3D cockpit with an AI co-pilot. Place dice on the engines, wings, radio, and landing gear to bring the aircraft down at Harbor Field.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Select a die",
+      "keyboard": "1\u20134 or click a die",
+      "touch": "Tap a die"
+    },
+    {
+      "action": "Place a die",
+      "keyboard": "Click an instrument",
+      "touch": "Tap an instrument"
+    },
+    {
+      "action": "Undo",
+      "keyboard": "U or Undo",
+      "touch": "Tap Undo"
+    },
+    {
+      "action": "Hand off",
+      "keyboard": "Enter",
+      "touch": "Tap Hand off"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Land at Harbor Field with your co-pilot in four legs. Each leg you each roll four dice. Place all of yours, then hand off. The co-pilot fills what is left.\nPort and starboard engines add together. Speed is that sum minus 4 (at least 1). Reach the runway on the last leg, between the marks. Arriving earlier crashes unless the brakes are already set.\nPort and starboard wings bank the aircraft by their difference. Tilt of 5 or more stalls the wings.\nThe tower calls a number. The radio die must match it. Two missed calls abort the approach.\nGear accepts 1\u20133 once. Flaps accept 4\u20136 once. Brakes accept 5\u20136 and can bleed off a fast approach. The yawn tray holds dice that do not fit.\nOn the last leg you need the gear down, the flaps set, and enough speed to reach the runway without overshooting.",
+  "resources": [
+    {
+      "title": "Dice games",
+      "url": "https://en.wikipedia.org/wiki/Dice_game",
+      "kind": "guide"
+    },
+    {
+      "title": "Cooperative games",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_board_game",
+      "kind": "rules"
+    }
+  ]
+}

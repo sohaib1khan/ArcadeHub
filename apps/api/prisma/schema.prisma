@@ -1,0 +1,304 @@
+// ArcadeHub database schema.
+// Migrations run automatically when the app container starts.
+
+generator client {
+  provider      = "prisma-client-js"
+  // native = local machine. linux-musl = Alpine containers.
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  player
+}
+
+enum UserStatus {
+  unverified
+  pending_approval
+  active
+  denied
+  disabled
+}
+
+enum ColorblindMode {
+  off
+  deuteranopia
+  protanopia
+}
+
+enum EmailTokenType {
+  verify
+  reset
+}
+
+enum FriendshipStatus {
+  pending
+  accepted
+}
+
+enum MatchOutcome {
+  win
+  loss
+  draw
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  displayName  String
+  passwordHash String
+  role         UserRole   @default(player)
+  status       UserStatus @default(unverified)
+  avatarUrl    String?
+  createdAt    DateTime   @default(now())
+  lastSeenAt   DateTime?
+  updatedAt    DateTime   @updatedAt
+
+  sessions    Session[]
+  prefs       UserPrefs?
+  emailTokens EmailToken[]
+  inviteCodes InviteCode[] @relation("InviteCreator")
+  auditLogs   AuditLog[]   @relation("AuditActor")
+  ratings           Rating[]
+  friendshipsFrom   Friendship[]  @relation("FriendshipFrom")
+  friendshipsTo     Friendship[]  @relation("FriendshipTo")
+  chatMessages      ChatMessage[]
+  notifications     Notification[]
+  matchPlayers      MatchPlayer[]
+  questProgress     QuestProgress[]
+}
+
+model EmailToken {
+  id        String         @id @default(cuid())
+  userId    String
+  type      EmailTokenType
+  // Hash of the one-time token. The raw token is only emailed.
+  tokenHash String         @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@index([expiresAt])
+}
+
+model InviteCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  maxUses   Int
+  uses      Int       @default(0)
+  expiresAt DateTime?
+  createdBy String
+  createdAt DateTime  @default(now())
+
+  creator User @relation("InviteCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+
+  @@index([createdBy])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  // Hash of the cookie value. The raw token never sits in the database.
+  tokenHash String   @unique
+  csrfToken String
+  expiresAt DateTime
+  userAgent String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model UserPrefs {
+  userId              String         @id
+  textScale           Int            @default(100)
+  highContrast        Boolean        @default(false)
+  reducedMotion       Boolean        @default(false)
+  colorblindMode      ColorblindMode @default(off)
+  sfxVolume           Int            @default(80)
+  musicVolume         Int            @default(70)
+  readChatAloud       Boolean        @default(false)
+  largeTouchControls  Boolean        @default(false)
+  updatedAt           DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Simple key/value settings. Secret values are encrypted in Phase 3.
+model Setting {
+  key       String   @id
+  value     String
+  isSecret  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  target    String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([actorId])
+}
+
+model Game {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  category        String
+  // Full validated manifest.json as JSON.
+  manifestJson    Json
+  activeVersion   String
+  enabled         Boolean  @default(true)
+  featured        Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  archived        Boolean  @default(false)
+  // Optional external WebSocket URL for custom-server multiplayer (Phase 9).
+  customServerUrl String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  versions GameVersion[]
+  ratings  Rating[]
+  matches  Match[]
+
+  @@index([enabled, archived, sortOrder])
+  @@index([featured])
+}
+
+model Match {
+  id        String    @id @default(cuid())
+  gameId    String
+  roomId    String
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  result    Json?
+
+  game    Game          @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  players MatchPlayer[]
+
+  @@index([gameId, endedAt])
+  @@index([roomId])
+}
+
+model MatchPlayer {
+  id        String       @id @default(cuid())
+  matchId   String
+  userId    String
+  outcome   MatchOutcome
+  score     Int?
+  eloBefore Int
+  eloAfter  Int
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, userId])
+  @@index([userId])
+}
+
+model Friendship {
+  id        String           @id @default(cuid())
+  userId    String
+  friendId  String
+  status    FriendshipStatus @default(pending)
+  createdAt DateTime         @default(now())
+
+  user   User @relation("FriendshipFrom", fields: [userId], references: [id], onDelete: Cascade)
+  friend User @relation("FriendshipTo", fields: [friendId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, friendId])
+  @@index([friendId, status])
+}
+
+model ChatMessage {
+  id        String    @id @default(cuid())
+  channel   String
+  userId    String
+  body      String
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([channel, createdAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  payload   Json
+  createdAt DateTime  @default(now())
+  readAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+// Per-user stats for a game. Solo games use bestScore; Elo/wins arrive in Phase 6.
+model Rating {
+  id        String   @id @default(cuid())
+  userId    String
+  gameId    String
+  elo       Int      @default(1000)
+  wins      Int      @default(0)
+  losses    Int      @default(0)
+  draws     Int      @default(0)
+  bestScore Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([gameId, bestScore])
+  @@index([gameId, elo])
+}
+
+model GameVersion {
+  id         String   @id @default(cuid())
+  gameId     String
+  version    String
+  // Absolute path under /data/games/<slug>/<version>
+  path       String
+  uploadedBy String?
+  uploadedAt DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, version])
+  @@index([gameId, uploadedAt])
+}
+
+/** Per-user Quest Town mission + inventory blob (Phase 8). */
+model QuestProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  questId   String   @default("quest-town")
+  state     Json
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questId])
+  @@index([questId])
+}

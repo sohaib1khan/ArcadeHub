@@ -1,0 +1,41 @@
+{
+  "name": "@arcadehub/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "prisma",
+    "assets"
+  ],
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:migrate:dev": "prisma migrate dev"
+  },
+  "dependencies": {
+    "@arcadehub/arcade-sdk": "workspace:*",
+    "@arcadehub/shared": "workspace:*",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/static": "^8.2.0",
+    "@prisma/client": "^6.19.3",
+    "adm-zip": "^0.5.16",
+    "argon2": "^0.43.1",
+    "fastify": "^5.3.3",
+    "prisma": "^6.19.3",
+    "resend": "6.44.0",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.3"
+  }
+}

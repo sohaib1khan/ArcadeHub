@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Neon Kombat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <h1>Neon Kombat</h1>
+        <p id="status" class="status" role="status">Starting…</p>
+      </header>
+
+      <section id="menu" class="panel">
+        <button type="button" data-mode="ai">vs Computer</button>
+        <button type="button" data-mode="local">Local 2-Player</button>
+        <button type="button" data-mode="quick">Quick Match</button>
+        <button type="button" data-mode="private">Private Room</button>
+        <label class="join">
+          Join code
+          <input id="codeInput" maxlength="16" autocomplete="off" />
+          <button type="button" data-mode="join">Join</button>
+        </label>
+        <button type="button" id="remapBtn" class="ghost">Remap keys</button>
+      </section>
+
+      <section id="select" class="panel" hidden>
+        <p class="hint" id="selectHint">Pick your fighter</p>
+        <div id="fighterGrid" class="fighter-grid"></div>
+        <label id="diffRow" class="diff" hidden>
+          CPU difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button type="button" id="confirmSelect">Continue</button>
+      </section>
+
+      <section id="remap" class="panel" hidden>
+        <p class="hint">Click an action, then press a key (P1).</p>
+        <div id="remapList" class="remap-list"></div>
+        <button type="button" id="remapDone">Done</button>
+      </section>
+
+      <div id="playWrap" class="play-wrap" hidden>
+        <canvas id="board" width="960" height="540" aria-label="Neon Brawl arena"></canvas>
+        <div id="touch" class="touch" hidden>
+          <div class="pad" id="padMove">
+            <button type="button" data-act="left">◀</button>
+            <button type="button" data-act="up">▲</button>
+            <button type="button" data-act="right">▶</button>
+            <button type="button" data-act="down">▼</button>
+          </div>
+          <div class="pad actions" id="padAct">
+            <button type="button" data-act="light">L</button>
+            <button type="button" data-act="heavy">H</button>
+            <button type="button" data-act="block">B</button>
+            <button type="button" data-act="special">S</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="readyBtn" hidden>Ready</button>
+        <button type="button" id="exitBtn">Exit</button>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="sim.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

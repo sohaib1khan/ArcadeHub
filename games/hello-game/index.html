@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello Game</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0b0d12;
+        color: #f5f7fa;
+      }
+      main {
+        width: min(520px, 92vw);
+        padding: 1.5rem;
+        border: 3px solid #22e4ff;
+        background: #151925;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        color: #ffe14d;
+        font-size: 1.5rem;
+      }
+      button {
+        min-height: 48px;
+        padding: 0.6rem 1rem;
+        border: 0;
+        background: #22e4ff;
+        color: #0b0d12;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .meta {
+        color: #c5cbe0;
+        word-break: break-word;
+      }
+      .cookie-probe {
+        margin-top: 1rem;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Hello Game</h1>
+      <p id="status" class="meta">Connecting to ArcadeHub…</p>
+      <p id="player" class="meta"></p>
+      <p id="cookieProbe" class="cookie-probe"></p>
+      <p>
+        <button type="button" id="scoreBtn" hidden>Submit score 42</button>
+        <button type="button" id="exitBtn" hidden>Exit</button>
+      </p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script>
+      (async function () {
+        const status = document.getElementById("status");
+        const playerEl = document.getElementById("player");
+        const cookieProbe = document.getElementById("cookieProbe");
+        const scoreBtn = document.getElementById("scoreBtn");
+        const exitBtn = document.getElementById("exitBtn");
+
+        // Prove the sandbox cannot read platform cookies.
+        let cookieReadable = false;
+        try {
+          cookieReadable = Boolean(document.cookie && document.cookie.length > 0);
+        } catch (err) {
+          cookieReadable = false;
+        }
+        cookieProbe.textContent = cookieReadable
+          ? "WARNING: platform cookies are readable (sandbox broken)."
+          : "Cookie probe: no platform cookies readable (sandbox ok).";
+
+        try {
+          const arcade = await ArcadeSDK.init();
+          status.textContent = "SDK connected.";
+          playerEl.textContent =
+            "Player: " +
+            arcade.player.displayName +
+            " (id " +
+            arcade.player.id +
+            "), textScale=" +
+            arcade.player.prefs.textScale;
+          scoreBtn.hidden = false;
+          exitBtn.hidden = false;
+          scoreBtn.onclick = async function () {
+            await arcade.submitScore(42);
+            status.textContent = "Submitted score 42.";
+          };
+          exitBtn.onclick = function () {
+            arcade.exit();
+          };
+        } catch (err) {
+          status.textContent = "SDK failed: " + (err && err.message ? err.message : String(err));
+        }
+      })();
+    </script>
+  </body>
+</html>

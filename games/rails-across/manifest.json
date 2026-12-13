@@ -1,0 +1,46 @@
+{
+  "slug": "rails-across",
+  "name": "Rails Across",
+  "version": "1.0.2",
+  "description": "Claim colored lines across the Amber Coast. Spend rail cards, set down trains, and finish your charters before the rival surveyor.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Choose a line",
+      "keyboard": "Click a route",
+      "touch": "Tap a route or route chip"
+    },
+    {
+      "action": "Draw cards",
+      "keyboard": "Draw, then a face-up card or the deck",
+      "touch": "Tap Draw, then a card"
+    },
+    {
+      "action": "Claim or charter",
+      "keyboard": "Claim or Take charter",
+      "touch": "Tap Claim or Take charter"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "On your turn, do one thing: draw rail cards, claim a line, or take a charter.\nDraw up to two cards from the five face-up cards or the deck. A face-up Relay ends the draw after that one card.\nA line needs cards of its color equal to its length. Relay cards fill any color. Open lines take any one color.\nClaiming spends those cards and sets your trains on the line. You start with 15 trains.\nCharters name two towns. Connect them with your lines to score the charter. Miss it and those points are subtracted.\nLine points: length 1 = 1, 2 = 2, 3 = 4, 4 = 7.\nWhen either side has 2 trains or fewer, the other side takes one last turn, then scores are compared.",
+  "resources": [
+    {
+      "title": "Rail transport \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport",
+      "kind": "guide"
+    },
+    {
+      "title": "Graph theory \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Graph_theory",
+      "kind": "rules"
+    }
+  ]
+}

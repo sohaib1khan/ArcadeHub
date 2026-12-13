@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Quest Town</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hud">
+        <div class="hud-left">
+          <strong class="brand">Quest Town</strong>
+          <span id="status" class="status" role="status">Starting…</span>
+        </div>
+        <div class="hud-right">
+          <button type="button" id="missionsBtn" class="hud-btn">Missions</button>
+          <button type="button" id="bagBtn" class="hud-btn">Bag</button>
+          <button type="button" id="menuBtn" class="hud-btn primary">Menu</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <canvas id="board" width="960" height="640" aria-label="Quest Town map"></canvas>
+        <p id="dialog" class="dialog" hidden></p>
+        <div id="touch" class="touch" hidden>
+          <div class="pad">
+            <button type="button" data-dir="left">◀</button>
+            <button type="button" data-dir="up">▲</button>
+            <button type="button" data-dir="right">▶</button>
+            <button type="button" data-dir="down">▼</button>
+          </div>
+          <button type="button" id="actBtn" class="act">Talk / Take</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="overlay" class="overlay" hidden>
+      <div class="panel" role="dialog" aria-modal="true">
+        <header class="panel-head">
+          <h2 id="panelTitle">Menu</h2>
+          <button type="button" id="panelClose" class="ghost">Close</button>
+        </header>
+        <div id="panelBody" class="panel-body"></div>
+      </div>
+    </div>
+
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="map-data.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "slug": "harbor-isles",
+  "name": "Harbor Isles",
+  "version": "1.0.2",
+  "description": "Settle a small hex island. Roll the tide dice, gather timber, clay, grain, wool, and ore, and race a rival to 8 points with roads, harbors, and cities.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Place or build",
+      "keyboard": "Click a glowing point, road, or hex",
+      "touch": "Tap a glowing point, road, or hex"
+    },
+    {
+      "action": "Roll",
+      "keyboard": "Roll button",
+      "touch": "Tap Roll"
+    },
+    {
+      "action": "Trade",
+      "keyboard": "Give and take menus, then Trade",
+      "touch": "Same"
+    },
+    {
+      "action": "End turn",
+      "keyboard": "End turn",
+      "touch": "Tap End turn"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Place two harbors and two roads. You go, the rival goes, the rival\u2019s second harbor, then your second harbor. The second harbor stocks one resource from each isle it touches.\nOn your turn, roll two dice. Isles with that number produce: a harbor takes 1, a city takes 2. The raider blocks the isle it sits on.\nA roll of 7 moves the raider. If you hold more than 7 goods, return half (rounded down) first. Then tap a different isle. If the rival has a building there, you take one random good.\nBuild with the buttons, then tap a glowing spot. Road: 1 timber + 1 clay. Harbor: 1 timber, 1 clay, 1 wool, 1 grain. City (upgrade your harbor): 2 grain + 2 ore.\nHarbors cannot touch each other. Roads must extend your network and cannot pass through a rival building.\nTrade 4 of one good for 1 of another.\nPoints: harbor 1, city 2, longest road of 4 or more (and longer than the rival) 2. First to 8 wins.",
+  "resources": [
+    {
+      "title": "Hexagonal tiling \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hexagonal_tiling",
+      "kind": "guide"
+    },
+    {
+      "title": "Dice \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dice",
+      "kind": "rules"
+    }
+  ]
+}

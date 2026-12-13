@@ -1,0 +1,22 @@
+{
+  "name": "@arcadehub/arcade-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./arcade-sdk.js": "./dist/arcade-sdk.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ./scripts/bundle.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.9"
+  }
+}

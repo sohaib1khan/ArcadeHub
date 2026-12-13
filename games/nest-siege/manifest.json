@@ -1,0 +1,56 @@
+{
+  "slug": "nest-siege",
+  "name": "Nest Siege",
+  "version": "1.0.2",
+  "description": "Pull back the slingshot and fling sparrows at greedy grubs bunkered in scrap towers. Topple the fort, clear the pests.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Aim / pull",
+      "keyboard": "Drag with mouse",
+      "touch": "Drag from slingshot"
+    },
+    {
+      "action": "Launch",
+      "keyboard": "Release mouse",
+      "touch": "Release finger"
+    },
+    {
+      "action": "Special",
+      "keyboard": "Space / click in flight (yellow dart)",
+      "touch": "Tap while flying"
+    },
+    {
+      "action": "Menu",
+      "keyboard": "Play / Next / Exit",
+      "touch": "Same"
+    }
+  ],
+  "hasAI": false,
+  "sdkVersion": "1",
+  "howTo": "Drag from the slingshot fork to pull a sparrow back, then release to launch.\nKnock down wood and glass towers until every green grub is flattened.\nRed sparrows are sturdy all-rounders. Yellow darts fly faster \u2014 press Space or tap mid-flight for a speed burst.\nYou get a limited flock per stage. Leftover birds add bonus points.\nClear all grubs to unlock the next scrap heap. Best run score submits to the leaderboard.",
+  "resources": [
+    {
+      "title": "Physics puzzle games \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_video_game",
+      "kind": "guide"
+    },
+    {
+      "title": "Projectile motion \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+      "kind": "rules"
+    },
+    {
+      "title": "Slingshot basics \u2014 YouTube",
+      "url": "https://www.youtube.com/watch?v=1vYYtQGHbyE",
+      "kind": "video"
+    }
+  ]
+}

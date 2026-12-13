@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Harbor Isles</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Harbor Isles</h1>
+          <p id="status" class="status" role="status">Settle the island. First to 8 points.</p>
+        </div>
+        <div id="hud" class="hud" hidden>
+          <span id="hudYou">You 0</span>
+          <span id="hudAi">Rival 0</span>
+          <span id="hudRoll">Roll —</span>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="board" width="960" height="540" aria-label="Harbor Isles island"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2 class="logo">Harbor Isles</h2>
+            <p class="tag">Hex isles, tide dice, and a race to 8 points.</p>
+            <p class="story">Plant harbors, lay roads, and raise cities while a rival settles the same shore. The raider rides on a roll of 7.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Play</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Place two harbors and a road off each. Your second harbor stocks resources.</li>
+              <li>Roll two dice. Matching isles pay harbors 1 and cities 2.</li>
+              <li>A 7: return half your goods if you hold more than 7, then move the raider and steal.</li>
+              <li>Road 1 timber + 1 clay. Harbor: timber, clay, wool, grain. City: 2 grain + 2 ore.</li>
+              <li>Trade 4 of one good for 1 of another. First to 8 points wins. Longest road of 4+ is worth 2.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">Isle settled</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">Play again</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="touch" class="touch" hidden>
+        <div id="statline" class="statline"></div>
+        <div id="resources" class="resources" aria-label="Your goods"></div>
+        <div id="actions" class="touch-actions"></div>
+        <div id="trade" class="trade"></div>
+        <div id="discardBox" class="discard" hidden></div>
+        <ol id="log" class="log"></ol>
+      </section>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

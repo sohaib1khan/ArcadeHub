@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <h1>Snake</h1>
+        <p id="hud" class="hud">Score 0</p>
+      </header>
+      <canvas id="board" width="480" height="480" aria-label="Snake playfield"></canvas>
+      <div class="pad" aria-label="Touch controls">
+        <button type="button" data-dir="up" class="pad-btn pad-up">▲</button>
+        <button type="button" data-dir="left" class="pad-btn pad-left">◀</button>
+        <button type="button" data-dir="down" class="pad-btn pad-down">▼</button>
+        <button type="button" data-dir="right" class="pad-btn pad-right">▶</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="pauseBtn" class="action">Pause</button>
+        <button type="button" id="exitBtn" class="action">Exit</button>
+      </div>
+      <p id="status" class="status" role="status">Starting…</p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

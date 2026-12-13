@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Crypt March</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Crypt March</h1>
+          <p id="status" class="status" role="status">The gate is shut…</p>
+        </div>
+        <div class="hud" aria-label="Party status">
+          <span id="hudRoom">Gate Ossuary</span>
+          <span id="hudYou">Marrowblade 12/12</span>
+          <span id="hudAlly">Cinderwick 9/9</span>
+          <span id="hudFoes">Foes 0</span>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="board" width="960" height="540" aria-label="Crypt room"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2>Crypt March</h2>
+            <p class="tag">Two cards a turn. Three rooms. Cinderwick keeps the flank.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">March</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Pick two cards. The second card's bottom action happens first, then the first card's top.</li>
+              <li>Lower initiative goes first. Cinderwick chooses their own cards.</li>
+              <li>During a move, tap a lit tile or Stay. During an attack, tap a foe if several are in range.</li>
+              <li>Monsters then step and strike. Shield lasts through their attacks.</li>
+              <li>Under 2 cards, you short-rest, shuffle back, and lose 1 HP.</li>
+              <li>Clear three rooms. Between rooms you heal 3 and recover your cards.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenPause" class="panel" hidden>
+            <h2>Hold the lantern</h2>
+            <div class="menu-btns">
+              <button type="button" id="resumeBtn">Resume</button>
+              <button type="button" id="pauseHowBtn" class="ghost">How to play</button>
+              <button type="button" id="restartBtn" class="ghost">New march</button>
+              <button type="button" id="pauseExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">The vault falls</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">New march</button>
+              <button type="button" id="nextBtn" hidden>Next room</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="dock">
+        <p id="aiPlay" class="ai-play" aria-live="polite"></p>
+        <div id="log" class="log" aria-live="polite"></div>
+        <div id="hand" class="hand" aria-label="Your cards"></div>
+        <div class="actions">
+          <button type="button" id="marchBtn">March</button>
+          <button type="button" id="clearBtn" class="ghost">Clear pick</button>
+          <button type="button" id="stayBtn" hidden>Stay</button>
+          <button type="button" id="menuBtn" class="ghost">Menu</button>
+        </div>
+      </section>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

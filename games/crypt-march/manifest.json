@@ -1,0 +1,56 @@
+{
+  "slug": "crypt-march",
+  "name": "Crypt March",
+  "version": "1.0.2",
+  "description": "A three-room crypt crawl. Each turn play two action cards \u2014 top of the first, bottom of the second \u2014 while AI ally Cinderwick marches with Marrowblade.",
+  "category": "adventure",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Choose cards",
+      "keyboard": "1\u20138, Enter to march",
+      "touch": "Tap two cards, then March"
+    },
+    {
+      "action": "Move",
+      "keyboard": "Click a lit tile",
+      "touch": "Tap a lit tile"
+    },
+    {
+      "action": "Stay",
+      "keyboard": "S during a move",
+      "touch": "Stay button"
+    },
+    {
+      "action": "Attack",
+      "keyboard": "Click a highlighted foe",
+      "touch": "Tap a highlighted foe"
+    },
+    {
+      "action": "Menu",
+      "keyboard": "Escape",
+      "touch": "Menu"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Marrowblade and Cinderwick march three rooms: Gate Ossuary, Drowned Nave, and Heart Vault.\nEach round, pick two cards. You play the BOTTOM action of the second card first, then the TOP action of the first card. That lets a move set up a strike. Lower initiative acts first. Cinderwick picks their own pair.\nMove by tapping a lit floor tile (orthogonal steps). Stay keeps your tile. Attack by tapping a highlighted foe when more than one is in range. Range is walking distance through the room.\nShield lasts until the monsters have struck. Healing can raise a fallen ally.\nWith fewer than 2 cards, you short-rest: shuffle your discard back and lose 1 HP.\nClear a room to heal 3 and restore cards, then enter the next. Win by clearing the Heart Vault. If both heroes fall, the march ends.",
+  "resources": [
+    {
+      "title": "Dungeon crawl \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_crawl",
+      "kind": "guide"
+    },
+    {
+      "title": "Tactical role-playing game \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tactical_role-playing_game",
+      "kind": "rules"
+    }
+  ]
+}

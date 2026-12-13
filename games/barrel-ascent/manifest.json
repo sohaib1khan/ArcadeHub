@@ -1,0 +1,56 @@
+{
+  "slug": "barrel-ascent",
+  "name": "Barrel Ascent",
+  "version": "1.0.4",
+  "description": "Climb a night-lit construction tower as Scout, dodge Rook the giant ape's rolling barrels, grab hammers, and rescue foreman Kit at the top.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "portrait",
+  "controls": [
+    {
+      "action": "Move",
+      "keyboard": "Arrow keys / A D",
+      "touch": "On-screen pad"
+    },
+    {
+      "action": "Jump",
+      "keyboard": "Space / W / Up",
+      "touch": "Jump pad"
+    },
+    {
+      "action": "Climb",
+      "keyboard": "Up / Down on ladders",
+      "touch": "Up / Down pads"
+    },
+    {
+      "action": "Menu",
+      "keyboard": "Play / How to play / Exit",
+      "touch": "Same"
+    }
+  ],
+  "hasAI": false,
+  "sdkVersion": "1",
+  "howTo": "PLAY starts Stage 1 on the construction tower.\nRun left/right with arrows or A/D; jump with Space, W, or Up. On a ladder, hold Up or Down to climb.\nRook the ape at the summit rolls barrels down the steel girders. Barrels bounce and tumble through gaps \u2014 don't get hit unless you carry a hammer.\nOrange hammer pickups grant a short smash window: touch barrels to break them for bonus points.\nReach foreman Kit at the top platform to clear the stage. You have 3 lives.\nStage 2 fires barrels faster with a higher score multiplier. Your best run submits to the ArcadeHub leaderboard.",
+  "resources": [
+    {
+      "title": "Platform game (genre)",
+      "url": "https://en.wikipedia.org/wiki/Platform_game",
+      "kind": "guide"
+    },
+    {
+      "title": "Golden age of arcade video games",
+      "url": "https://en.wikipedia.org/wiki/Golden_age_of_arcade_video_games",
+      "kind": "guide"
+    },
+    {
+      "title": "Classic climbing platformers overview",
+      "url": "https://en.wikipedia.org/wiki/List_of_platform_games",
+      "kind": "rules"
+    }
+  ]
+}

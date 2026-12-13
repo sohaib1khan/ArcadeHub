@@ -1,0 +1,46 @@
+{
+  "slug": "go-fish",
+  "name": "Go Fish",
+  "version": "1.0.1",
+  "description": "Ask the CPU for ranks, draw from the pond, and collect books of four with slick card flips.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Ask rank",
+      "keyboard": "Click a rank chip",
+      "touch": "Tap rank chip"
+    },
+    {
+      "action": "New game",
+      "keyboard": "Click New Game",
+      "touch": "Tap New Game"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Collect the most books (four cards of the same rank).\nOn your turn, pick a rank you hold and ask the CPU \u2014 if they have any, you take them and go again.\nIf they say Go Fish, draw one card from the pond. If it matches your ask, show it and go again.\nWhen the pond is empty, keep asking until someone runs out of cards.\nMost books when hands are empty wins.",
+  "resources": [
+    {
+      "title": "Go Fish \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Go_Fish",
+      "kind": "rules"
+    },
+    {
+      "title": "How to Play Go Fish",
+      "url": "https://www.youtube.com/watch?v=arrvJvrB1sU",
+      "kind": "video"
+    },
+    {
+      "title": "Go Fish card game rules",
+      "url": "https://bicyclecards.com/how-to-play/go-fish/",
+      "kind": "guide"
+    }
+  ]
+}

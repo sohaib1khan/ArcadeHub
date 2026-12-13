@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lane Bowling</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <button type="button" id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+        <h1>Lane Bowling</h1>
+        <div id="hud" class="hud" aria-live="polite"></div>
+      </header>
+      <div class="stage">
+        <canvas id="board" width="540" height="800" aria-label="Bowling lane"></canvas>
+        <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+          <h2 id="menuTitle">Menu</h2>
+          <p id="overlayMsg" class="overlay-msg"></p>
+          <div id="howPanel" class="how-panel hidden">
+            <p>Knock all 10 pins in 5 rolls. A/D or drag sideways to aim. Hold W/S (or pull back on touch) for power. Space or release to throw. Q/E adds hook.</p>
+            <p>Stay out of the gutters — the lane narrows ahead in true perspective.</p>
+          </div>
+          <nav class="menu-actions">
+            <button type="button" id="resumeBtn" class="action">Resume</button>
+            <button type="button" id="newBtn" class="action">New Game</button>
+            <button type="button" id="howBtn" class="action ghost">How to Play</button>
+            <button type="button" id="exitBtn" class="action danger">Exit</button>
+          </nav>
+        </div>
+      </div>
+      <p id="status" class="status">Starting…</p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UNO Duel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>UNO Duel</h1>
+        <p id="status" class="status" role="status">Dealing…</p>
+      </header>
+      <section class="arena">
+        <div class="pile-area">
+          <p class="label">Draw</p>
+          <button type="button" id="drawPile" class="pile draw-pile" aria-label="Draw card"></button>
+        </div>
+        <div class="pile-area">
+          <p class="label">Discard</p>
+          <div id="discard" class="pile discard-pile"></div>
+        </div>
+        <div class="pile-area">
+          <p class="label">AI · <span id="aiCount">7</span></p>
+          <div id="aiHand" class="ai-back"></div>
+        </div>
+      </section>
+      <div id="colorPick" class="color-pick" hidden>
+        <span>Wild — pick color:</span>
+        <button type="button" data-color="red" class="c red">Red</button>
+        <button type="button" data-color="blue" class="c blue">Blue</button>
+        <button type="button" data-color="green" class="c green">Green</button>
+        <button type="button" data-color="yellow" class="c yellow">Yellow</button>
+      </div>
+      <section class="your-hand-wrap">
+        <p class="label">Your hand</p>
+        <div id="yourHand" class="your-hand"></div>
+      </section>
+      <div class="actions">
+        <button type="button" id="drawBtn">Draw</button>
+        <button type="button" id="newBtn" class="ghost">New Duel</button>
+        <button type="button" id="exitBtn" class="ghost">Exit</button>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  --gold: #ffe14d;
+  --court: #2a8f6a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, #1a4a3a 0%, transparent 55%),
+    linear-gradient(180deg, #0e1a16 0%, #06080c 100%);
+  color: #eef8f2;
+  display: grid;
+  place-items: center;
+}
+.shell {
+  width: min(560px, 96vw);
+  padding: 1rem 1.1rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(10, 20, 16, 0.92);
+  border: 2px solid rgba(125, 255, 179, 0.3);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+h1 { margin: 0; font-size: 1.35rem; color: var(--gold); }
+.status { margin: 0.3rem 0 0; color: #9bc4b0; font-size: 0.88rem; }
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 225, 77, 0.3);
+}
+.scoreboard .side { text-align: center; min-width: 52px; }
+.scoreboard .side span { display: block; font-size: 0.7rem; opacity: 0.8; }
+.scoreboard .side strong { font-size: 1.35rem; color: var(--gold); }
+.scoreboard .cpu strong { color: #ff8c5a; }
+.scoreboard .vs { font-weight: 900; color: #7dffb3; }
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.35rem 0 0.75rem;
+  border: 3px solid #1e6b4a;
+  border-radius: 8px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  background: #145238;
+}
+.actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.action {
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffe14d, #d4b020);
+  color: #0b1410;
+  font-weight: 800;
+  cursor: pointer;
+}
+.action.ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid rgba(255, 225, 77, 0.45);
+}
+.tip { text-align: center; color: #8aa898; margin: 0.65rem 0 0; font-size: 0.85rem; }

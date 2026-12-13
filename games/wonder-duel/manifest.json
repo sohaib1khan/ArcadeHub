@@ -1,0 +1,56 @@
+{
+  "slug": "wonder-duel",
+  "name": "Wonder Duel",
+  "version": "1.0.2",
+  "description": "Draft cards from a 3D pyramid against a rival city. Race military, science, and civic paths, and raise original monuments before the third age ends.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Take a card",
+      "keyboard": "Click a free pyramid card",
+      "touch": "Tap a free card"
+    },
+    {
+      "action": "Build",
+      "keyboard": "B or Build",
+      "touch": "Tap Build"
+    },
+    {
+      "action": "Discard for coins",
+      "keyboard": "D or Discard",
+      "touch": "Tap Discard"
+    },
+    {
+      "action": "Raise a monument",
+      "keyboard": "Click a wonder button",
+      "touch": "Tap a monument"
+    },
+    {
+      "action": "Cancel",
+      "keyboard": "Escape",
+      "touch": "Tap Cancel"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Draft cards from a pyramid against the rival. A card can be taken only when nothing sits on it. Face-down cards flip open once they are free.\nBuild a card by paying 2 coins for each resource you do not already produce. Resources you build stay for the whole duel. Discard a card for +2 coins, or spend it to raise one of your four monuments.\nMilitary shields push the conflict token toward your rival. Reach your end of the track for a military win. Crossing 3 and 6 grants victory points.\nScience: collect six different symbols for an instant science win. A pair of the same symbol is worth extra points.\nAfter three ages, the higher victory-point total wins. Points come from civic cards, monuments, conflict, coins (1 per 3), and science.",
+  "resources": [
+    {
+      "title": "Drafting games",
+      "url": "https://en.wikipedia.org/wiki/Draft_(game)",
+      "kind": "guide"
+    },
+    {
+      "title": "Card game overview",
+      "url": "https://en.wikipedia.org/wiki/Card_game",
+      "kind": "rules"
+    }
+  ]
+}

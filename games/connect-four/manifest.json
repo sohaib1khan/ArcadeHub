@@ -1,0 +1,24 @@
+{
+  "slug": "connect-four",
+  "name": "Connect Four",
+  "version": "1.1.1",
+  "description": "Drop discs, get four in a row. Play vs AI or online.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "multiplayer": "turn-based",
+  "serverRoom": "connect_four",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Drop disc",
+      "keyboard": "1-7 / click column",
+      "touch": "Tap column"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1"
+}

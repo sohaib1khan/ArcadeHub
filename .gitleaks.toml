@@ -1,0 +1,13 @@
+title = "ArcadeHub"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder values from the example env file. Never add a real secret here."
+paths = [
+  '''(?:^|/)\.env\.example$''',
+]
+regexes = [
+  '''change-me''',
+]

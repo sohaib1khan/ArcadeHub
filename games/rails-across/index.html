@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rails Across</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Rails Across</h1>
+          <p id="status" class="status" role="status">Lay track across the Amber Coast.</p>
+        </div>
+        <div id="hud" class="hud" hidden>
+          <span id="hudYou">You 15</span>
+          <span id="hudAi">Surveyor 15</span>
+          <span id="hudDeck">Deck 0</span>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="board" width="960" height="540" aria-label="Rails Across map"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2 class="logo">Rails Across</h2>
+            <p class="tag">Cards, charters, and trains on the Amber Coast.</p>
+            <p class="story">A rival surveyor wants the same towns. Spend colored rail cards to claim lines and roll trains onto the map.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Play</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Draw two rail cards, or claim a line, or take one charter.</li>
+              <li>Match the line’s color and length. Relay cards count as any color. Open lines take one color of your choice.</li>
+              <li>Trains slide onto the line you claim. You have 15.</li>
+              <li>Connect both towns on a charter to score it. An unfinished charter subtracts those points.</li>
+              <li>At 2 trains or fewer, the other side takes one last turn, then the higher score wins.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">Coast claimed</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">Play again</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="touch" class="touch" hidden>
+        <div id="statline" class="statline"></div>
+        <div id="tickets" class="tickets" aria-label="Your charters"></div>
+        <div id="hand" class="hand" aria-label="Your rail cards"></div>
+        <div id="actions" class="touch-actions"></div>
+        <div id="routes" class="routes" aria-label="Lines"></div>
+        <ol id="log" class="log"></ol>
+      </section>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

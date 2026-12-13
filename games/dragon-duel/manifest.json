@@ -1,0 +1,51 @@
+{
+  "slug": "dragon-duel",
+  "name": "Dragon Duel",
+  "version": "2.0.0",
+  "description": "Original Gate Card duel vs AI — summon monsters, battle ATK/DEF, then watch an automatic destroy sequence when Life Points hit zero.",
+  "category": "adventure",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Select hand card",
+      "keyboard": "Tap card",
+      "touch": "Tap card"
+    },
+    {
+      "action": "Draw",
+      "keyboard": "D or Draw button",
+      "touch": "Draw"
+    },
+    {
+      "action": "Summon",
+      "keyboard": "S or Summon button",
+      "touch": "Summon selected"
+    },
+    {
+      "action": "Attack",
+      "keyboard": "A or Attack button",
+      "touch": "Attack"
+    },
+    {
+      "action": "End turn",
+      "keyboard": "E / Enter",
+      "touch": "End turn"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "1) Play a Gate Card duel vs the rival AI with 4000 Life Points.\n2) Draw, summon one monster to your field, then attack.\n3) Higher ATK destroys the other monster or deals LP damage.\n4) When LP hits zero, a short automatic destroy clip plays — no fighting controls.\n5) Rematch anytime. Original ArcadeHub rules inspired by classic monster card duels.",
+  "resources": [
+    {
+      "title": "Trading card game basics",
+      "url": "https://en.wikipedia.org/wiki/Collectible_card_game",
+      "kind": "guide"
+    }
+  ]
+}

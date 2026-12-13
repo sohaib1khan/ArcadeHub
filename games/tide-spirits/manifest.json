@@ -1,0 +1,51 @@
+{
+  "slug": "tide-spirits",
+  "name": "Tide Spirits",
+  "version": "1.0.2",
+  "description": "Co-op island defense. Reed Lantern and the AI spirit Brine Warden spend rites to push, drown, and frighten salt-king invaders before blight swallows Marrow Atoll.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Choose a land",
+      "keyboard": "Click a highlighted land",
+      "touch": "Tap a highlighted land"
+    },
+    {
+      "action": "Play a rite",
+      "keyboard": "1\u20136, then click a land",
+      "touch": "Tap a rite, then a land"
+    },
+    {
+      "action": "Finish rites",
+      "keyboard": "Enter",
+      "touch": "Done"
+    },
+    {
+      "action": "Menu",
+      "keyboard": "Escape",
+      "touch": "Menu"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "You are Reed Lantern. Brine Warden fights beside you on Marrow Atoll.\nEach round, tap a highlighted land to place presence. Energy rises as your presence grows, and unspent energy carries over (max 10).\nPlay up to 2 rites. Select a rite, then tap a legal land. Lantern Wash pushes a scout. Reed Snare, Grove Fire, Moon Ripple, and Call the Flood destroy invaders and raise Tidefear. Tidewall blunts a ravage.\nBrine Warden then grows and spends a rite: shelter, tomb, or grip.\nInvaders explore, build, and ravage. A land with a keep, a camp, or 3 scouts ravages. Defense can stop it. Otherwise the land takes blight. Blight on an already sick land spills into a neighbor.\nWin at 14 Tidefear, by clearing every invader, or by surviving 6 rounds. Lose if the blight pool hits 0.",
+  "resources": [
+    {
+      "title": "Cooperative board game \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_board_game",
+      "kind": "guide"
+    },
+    {
+      "title": "Island \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Island",
+      "kind": "guide"
+    }
+  ]
+}

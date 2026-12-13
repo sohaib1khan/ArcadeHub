@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wonder Duel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Wonder Duel</h1>
+          <p id="status" class="status" role="status">Setting the table…</p>
+        </div>
+        <div id="hud" class="hud" aria-live="polite"></div>
+      </header>
+      <div class="stage">
+        <canvas id="table" width="960" height="540" aria-label="Wonder Duel table"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2 class="logo">Wonder Duel</h2>
+            <p class="tag">Draft a pyramid. Race war, wisdom, and stone.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Play vs rival</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel wide" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Take a card only when nothing covers it. Hidden cards flip when they become free.</li>
+              <li>Build it (2 coins per resource you do not produce), discard it for +2 coins, or spend it to raise a monument.</li>
+              <li>Shields push the conflict token. Your end of the track is a military win. Six different science symbols win on the spot.</li>
+              <li>After three ages, civic cards, monuments, conflict tokens, coins, and science become victory points.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenResult" class="panel wide" hidden>
+            <h2 id="resultTitle">Duel over</h2>
+            <p id="resultBody" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">Play again</button>
+              <button type="button" id="resultExit" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="dock" class="dock" hidden></section>
+      <p class="legend" aria-hidden="true">
+        <i class="sw mil"></i> Military
+        <i class="sw sci"></i> Science
+        <i class="sw civ"></i> Civic
+        <i class="sw res"></i> Resource
+        <i class="sw gold"></i> Gold
+      </p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

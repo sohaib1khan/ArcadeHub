@@ -1,0 +1,51 @@
+{
+  "slug": "uno-duel",
+  "name": "UNO Duel",
+  "version": "1.0.1",
+  "description": "Fast UNO-style duel vs AI. Match colors and numbers, play action cards, empty your hand first.",
+  "category": "board",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Play card",
+      "keyboard": "Click legal card",
+      "touch": "Tap card"
+    },
+    {
+      "action": "Draw",
+      "keyboard": "Draw button",
+      "touch": "Tap Draw"
+    },
+    {
+      "action": "Pick wild color",
+      "keyboard": "Color chips after Wild",
+      "touch": "Tap color"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "Match the top discard by color or number (symbols count as their color).\nSkip \u2014 opponent misses a turn. Reverse \u2014 flips turn order (2-player: you go again).\nDraw Two (+2) \u2014 opponent draws 2 and loses their turn.\nWild \u2014 play anytime; pick a new color. Wild +2 \u2014 pick color; opponent draws 2.\nIf you can't play, draw one; play it if legal else pass.\nFirst to empty their hand wins.",
+  "resources": [
+    {
+      "title": "UNO (card game) \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uno_(card_game)",
+      "kind": "rules"
+    },
+    {
+      "title": "How to Play UNO",
+      "url": "https://www.youtube.com/watch?v=hom7rYW5gT4",
+      "kind": "video"
+    },
+    {
+      "title": "Official UNO rules PDF",
+      "url": "https://service.mattel.com/instruction_sheets/42050pr.pdf",
+      "kind": "guide"
+    }
+  ]
+}

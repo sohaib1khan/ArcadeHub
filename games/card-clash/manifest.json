@@ -1,0 +1,23 @@
+{
+  "slug": "card-clash",
+  "name": "Card Clash",
+  "version": "1.0.1",
+  "description": "Animated high-card War. Flip, clash, and claim the pile vs the house.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "any",
+  "controls": [
+    {
+      "action": "Flip / continue",
+      "keyboard": "Space or click",
+      "touch": "Tap Deal"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1"
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Word Signal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Word Signal</h1>
+          <p id="status" class="status" role="status">Choose a signal to start.</p>
+        </div>
+        <div id="hud" class="hud" hidden>
+          <span id="hudClue">Clue —</span>
+          <span id="hudGuess">Guesses 0</span>
+          <span id="hudYou">Signal 0/9</span>
+          <span id="hudEcho">Echo 0/8</span>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="board" width="960" height="540" aria-label="Word Signal table"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2 class="logo">Word Signal</h2>
+            <p class="tag">One clue. A numbered count. Don’t touch the Shadow.</p>
+            <p class="story">An ally across the table knows the grid. They tap a single word through the wire. Flip the tiles that belong to your signal.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Play</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Your ally gives one clue word and a number.</li>
+              <li>Flip that many Signal tiles, plus one extra guess if you want.</li>
+              <li>Echo tiles help the rival. Neutral tiles end your turn.</li>
+              <li>The black Shadow tile is the assassin — flip it and you lose.</li>
+              <li>Clear all 9 Signal tiles before Echo clears its 8.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">Signal lost</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">Play again</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="touch" class="touch" hidden>
+        <div id="chips" class="chips" aria-label="Word tiles"></div>
+        <div class="touch-actions">
+          <button type="button" id="passBtn">Pass</button>
+          <button type="button" id="newBtn" class="ghost">New grid</button>
+          <button type="button" id="touchExitBtn" class="ghost">Exit</button>
+        </div>
+      </section>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

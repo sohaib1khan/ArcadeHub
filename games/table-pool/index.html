@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Table Pool</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Table Pool</h1>
+          <p id="status" class="status" role="status">Loading…</p>
+        </div>
+        <div class="turn-card" id="turnCard">
+          <span class="who" id="whoLabel">You</span>
+          <span class="meta" id="hud">Solo · Balls 15</span>
+        </div>
+      </header>
+
+      <div class="table-wrap">
+        <canvas id="table" width="880" height="440" aria-label="Pool table"></canvas>
+        <p id="hint" class="hint">Drag from the cue ball to aim and set power.</p>
+      </div>
+
+      <details class="options" id="options">
+        <summary>Table options</summary>
+        <div class="opt-grid">
+          <label>Sensitivity
+            <input id="sens" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </label>
+          <label>Cue
+            <select id="cueSel">
+              <option value="maple">Maple</option>
+              <option value="ebony">Ebony</option>
+              <option value="neon">Neon</option>
+              <option value="gold">Gold tip</option>
+            </select>
+          </label>
+          <label>Felt
+            <select id="feltSel">
+              <option value="#1a6b45">Classic green</option>
+              <option value="#1e4d8c">Tournament blue</option>
+              <option value="#6b1a3a">Wine red</option>
+              <option value="#2f4f3a">Forest</option>
+              <option value="#3a2f55">Purple night</option>
+            </select>
+          </label>
+          <label>Rack size
+            <select id="rackSel">
+              <option value="7">7 balls</option>
+              <option value="10">10 balls</option>
+              <option value="15" selected>15 balls (full)</option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button type="button" id="modeBtn" class="ghost">Mode: Solo</button>
+        <button type="button" id="resetBtn" class="ghost">Reset Rack</button>
+        <button type="button" id="exitBtn">Exit</button>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

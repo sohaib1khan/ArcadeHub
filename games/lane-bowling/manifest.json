@@ -1,0 +1,56 @@
+{
+  "slug": "lane-bowling",
+  "name": "Lane Bowling",
+  "version": "1.1.2",
+  "description": "Pseudo-3D ten-pin bowling on a polished wooden lane \u2014 aim, power up, hook, and chase a perfect clear.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "portrait",
+  "controls": [
+    {
+      "action": "Aim",
+      "keyboard": "A D / Arrow keys",
+      "touch": "Drag sideways on lane"
+    },
+    {
+      "action": "Power",
+      "keyboard": "W / S hold, Space to roll",
+      "touch": "Pull back, release to throw"
+    },
+    {
+      "action": "Hook",
+      "keyboard": "Q E",
+      "touch": "Twist while pulling"
+    },
+    {
+      "action": "Menu",
+      "keyboard": "Esc",
+      "touch": "\u2630 menu button"
+    }
+  ],
+  "hasAI": false,
+  "sdkVersion": "1",
+  "howTo": "Knock down all 10 pins within 5 rolls on a perspective lane.\nA/D or drag left/right to aim; W/S (or pull back on touch) builds power \u2014 Space or release to bowl.\nQ/E add hook curve; avoid the gutters on each side.\nPins tumble and chain off the head pin; wait for them to settle before the next roll.\nScore is 10 pts per pin plus a 50 pt bonus for clearing the rack.",
+  "resources": [
+    {
+      "title": "Ten-pin bowling \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ten-pin_bowling",
+      "kind": "rules"
+    },
+    {
+      "title": "Bowling basics for beginners \u2014 YouTube",
+      "url": "https://www.youtube.com/watch?v=NHgSr-z6k2s",
+      "kind": "video"
+    },
+    {
+      "title": "Bowling technique \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bowling_technique",
+      "kind": "guide"
+    }
+  ]
+}

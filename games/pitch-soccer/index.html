@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pitch Soccer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <h1>Pitch Soccer</h1>
+        <p id="hud" class="hud">You 0 — 0 AI · 1:30</p>
+      </header>
+      <div class="play-wrap">
+        <canvas id="board" width="640" height="480" aria-label="Soccer pitch"></canvas>
+        <div id="touchPad" class="touch-pad" aria-hidden="true">
+          <div id="stick" class="stick"></div>
+        </div>
+        <button type="button" id="kickBtn" class="kick-btn">Kick</button>
+        <button type="button" id="boostBtn" class="boost-btn">Boost</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="newBtn" class="action ghost">New Match</button>
+        <button type="button" id="exitBtn" class="action">Exit</button>
+      </div>
+      <p id="status" class="status">Starting…</p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

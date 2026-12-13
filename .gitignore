@@ -1,0 +1,46 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Runtime / generated data
+data/
+**/data/
+uploads/
+games/dist/
+
+# Keys and dumps
+*.key
+*.pem
+*.sqlite
+*.db
+*.dump
+*.sql.gz
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+*.tsbuildinfo
+.eslintcache
+
+# Editor / agent scratch
+.DS_Store
+.cursor/
+.claude/
+*.swp
+*.swo
+
+# Project planning (not part of the shipped app)
+blueprint.md
+
+# Python / script junk
+**/__pycache__/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

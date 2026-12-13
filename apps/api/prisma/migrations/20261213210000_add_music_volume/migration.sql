@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "UserPrefs" ADD COLUMN IF NOT EXISTS "musicVolume" INTEGER NOT NULL DEFAULT 70;

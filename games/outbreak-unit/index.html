@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Outbreak Unit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Outbreak Unit</h1>
+          <p id="status" class="status" role="status">Raising the city table…</p>
+        </div>
+        <div class="hud" aria-label="Mission status">
+          <span id="hudRound">Round 1</span>
+          <span id="hudActions">Actions 4</span>
+          <span id="hudOut">Outbreaks 0/6</span>
+          <span id="hudRust">Rust 8</span>
+          <span id="hudTide">Tide 8</span>
+          <span id="hudViolet">Violet 8</span>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="board" width="960" height="540" aria-label="Grayharbor district network"></canvas>
+        <div id="overlay" class="overlay">
+          <section id="screenMenu" class="panel">
+            <h2>Outbreak Unit</h2>
+            <p class="tag">Grayharbor is seeding Rust, Tide, and Violet. Cure all three with your unit.</p>
+            <div class="menu-btns">
+              <button type="button" id="playBtn">Deploy</button>
+              <button type="button" id="howBtn" class="ghost">How to play</button>
+              <button type="button" id="exitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenHow" class="panel" hidden>
+            <h2>How to play</h2>
+            <ol class="how-list">
+              <li>Tap a linked district to walk. You have 4 actions.</li>
+              <li>Treat clears your whole district. Allies clear one cube.</li>
+              <li>Select a card, then Fly. Charter discards the card for where you stand, then you tap a destination.</li>
+              <li>Build a beacon with the card for your district. Cure there: 4 cards, or 3 for the Lab Clerk.</li>
+              <li>Stand with an ally to give or take cards. End the turn to draw, then they act and blight spreads.</li>
+              <li>Win by curing every strain. Lose at 6 outbreaks, an empty marker supply, or an empty deck.</li>
+            </ol>
+            <button type="button" id="howBackBtn" class="ghost">Back</button>
+          </section>
+          <section id="screenPause" class="panel" hidden>
+            <h2>Field pause</h2>
+            <div class="menu-btns">
+              <button type="button" id="resumeBtn">Resume</button>
+              <button type="button" id="pauseHowBtn" class="ghost">How to play</button>
+              <button type="button" id="restartBtn" class="ghost">New run</button>
+              <button type="button" id="pauseExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+          <section id="screenResult" class="panel" hidden>
+            <h2 id="resultTitle">Grayharbor holds</h2>
+            <p id="resultSub" class="tag"></p>
+            <div class="menu-btns">
+              <button type="button" id="againBtn">New run</button>
+              <button type="button" id="resultExitBtn" class="ghost">Exit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="dock">
+        <div id="log" class="log" aria-live="polite"></div>
+        <div id="hand" class="hand" aria-label="Your cards"></div>
+        <div id="allyHands" class="ally-hands" aria-label="Ally cards"></div>
+        <div class="actions">
+          <button type="button" id="treatBtn">Treat</button>
+          <button type="button" id="labBtn">Beacon</button>
+          <button type="button" id="flyBtn">Fly</button>
+          <button type="button" id="charterBtn">Charter</button>
+          <button type="button" id="giveBtn">Give card</button>
+          <button type="button" id="cureRust">Cure Rust</button>
+          <button type="button" id="cureTide">Cure Tide</button>
+          <button type="button" id="cureViolet">Cure Violet</button>
+          <button type="button" id="endBtn">End turn</button>
+          <button type="button" id="menuBtn" class="ghost">Menu</button>
+        </div>
+      </section>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="/sdk/board3d.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

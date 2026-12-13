@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Go Fish</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>Go Fish</h1>
+        <p id="status" class="status" role="status">Ready.</p>
+      </header>
+      <section class="scoreboard" aria-live="polite">
+        <div class="score"><span>Your books</span><strong id="youBooks">0</strong></div>
+        <div class="pond"><span>Pond</span><strong id="pondCount">0</strong></div>
+        <div class="score"><span>CPU books</span><strong id="cpuBooks">0</strong></div>
+      </section>
+      <section class="cpu-area" aria-label="CPU hand">
+        <p class="label">CPU hand</p>
+        <div id="cpuHand" class="hand back-row"></div>
+      </section>
+      <section class="books-row" aria-label="Completed books">
+        <div><p class="label">Your books</p><div id="youBookRow" class="book-row"></div></div>
+        <div><p class="label">CPU books</p><div id="cpuBookRow" class="book-row"></div></div>
+      </section>
+      <section class="you-area" aria-label="Your hand">
+        <p class="label">Your hand — tap a card to ask that rank</p>
+        <div id="youHand" class="hand"></div>
+      </section>
+      <p id="banner" class="banner" hidden></p>
+      <div class="actions">
+        <button type="button" id="newBtn" class="ghost">New Game</button>
+        <button type="button" id="exitBtn" class="ghost">Exit</button>
+      </div>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "slug": "court-tennis",
+  "name": "Court Tennis",
+  "version": "1.1.1",
+  "description": "Paddle tennis vs a working CPU \u2014 scoreboard UI, green court, serve/rally to seven.",
+  "category": "arcade",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "multiplayer": "none",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Move paddle",
+      "keyboard": "A D / Arrow keys",
+      "touch": "Drag lower court"
+    },
+    {
+      "action": "Serve",
+      "keyboard": "Space",
+      "touch": "Serve button"
+    }
+  ],
+  "hasAI": true,
+  "sdkVersion": "1",
+  "howTo": "First to 7 points wins the match (win by 1 if tied at 6\u20136).\nMove your paddle along the baseline with A/D or by dragging the bottom of the court.\nPress Space or Serve to launch the ball when it is resting on your paddle.\nThe ball speeds up slightly each rally; use angles off the side walls to beat the AI.\nIf the ball passes your paddle, the CPU scores; pass theirs to score for you.\nAfter each point, someone serves from their side \u2014 watch the status line for serve turns.",
+  "resources": [
+    {
+      "title": "Tennis \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tennis",
+      "kind": "rules"
+    },
+    {
+      "title": "Tennis scoring system \u2014 Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+      "kind": "rules"
+    },
+    {
+      "title": "How to play tennis \u2014 YouTube",
+      "url": "https://www.youtube.com/watch?v=oCkz9RMmpFk",
+      "kind": "video"
+    }
+  ]
+}
