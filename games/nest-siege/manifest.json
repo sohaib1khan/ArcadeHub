@@ -1,56 +1,51 @@
 {
   "slug": "nest-siege",
   "name": "Nest Siege",
-  "version": "1.0.2",
-  "description": "Pull back the slingshot and fling sparrows at greedy grubs bunkered in scrap towers. Topple the fort, clear the pests.",
+  "version": "2.1.1",
+  "description": "Slingshot siege with launch pad controls, release animation, stable forts, solo/local/CPU/online modes, splitters, bombs, and TNT.",
   "category": "arcade",
   "players": {
     "min": 1,
-    "max": 1
+    "max": 2
   },
-  "multiplayer": "none",
+  "multiplayer": "turn-based",
   "supportsTouch": true,
   "orientation": "landscape",
   "controls": [
     {
-      "action": "Aim / pull",
-      "keyboard": "Drag with mouse",
-      "touch": "Drag from slingshot"
+      "action": "Aim",
+      "keyboard": "← → ↑ ↓ or A/D/W/S · or Launch pad",
+      "touch": "Aim pad or drag slingshot"
     },
     {
       "action": "Launch",
-      "keyboard": "Release mouse",
-      "touch": "Release finger"
+      "keyboard": "Space / Enter · or Launch button",
+      "touch": "Release drag or tap Launch"
     },
     {
       "action": "Special",
-      "keyboard": "Space / click in flight (yellow dart)",
+      "keyboard": "Space mid-flight",
       "touch": "Tap while flying"
     },
     {
       "action": "Menu",
-      "keyboard": "Play / Next / Exit",
+      "keyboard": "Solo / Local / Online / Exit",
       "touch": "Same"
     }
   ],
-  "hasAI": false,
+  "hasAI": true,
   "sdkVersion": "1",
-  "howTo": "Drag from the slingshot fork to pull a sparrow back, then release to launch.\nKnock down wood and glass towers until every green grub is flattened.\nRed sparrows are sturdy all-rounders. Yellow darts fly faster \u2014 press Space or tap mid-flight for a speed burst.\nYou get a limited flock per stage. Leftover birds add bonus points.\nClear all grubs to unlock the next scrap heap. Best run score submits to the leaderboard.",
+  "howTo": "Aim with the Launch pad or drag the slingshot, then Launch / Space. A short snap animation plays on release.\nRed = sturdy. Yellow = turbo (Space mid-flight). Blue = split. Bomb = explode on Space or hard impact.\nForts stay put until hit — no more spontaneous collapses.\nClear every grub. Solo has 6 stages; duels alternate shots for highest score.",
   "resources": [
     {
-      "title": "Physics puzzle games \u2014 Wikipedia",
+      "title": "Physics puzzle games — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Puzzle_video_game",
       "kind": "guide"
     },
     {
-      "title": "Projectile motion \u2014 Wikipedia",
+      "title": "Projectile motion — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Projectile_motion",
       "kind": "rules"
-    },
-    {
-      "title": "Slingshot basics \u2014 YouTube",
-      "url": "https://www.youtube.com/watch?v=1vYYtQGHbyE",
-      "kind": "video"
     }
   ]
 }

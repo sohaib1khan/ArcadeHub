@@ -12,12 +12,17 @@ import {
 import { getPublicGameBySlug, listPublicGames } from "../games/store.js";
 import { getPrisma } from "../prisma.js";
 import { requireActiveUser, requireCsrf } from "../session.js";
+import { browserReachableUrl } from "../public-host.js";
 import { getGameServerUrl, isPublicDemoEnabled } from "../settings.js";
 import { prefsFromRow } from "../users.js";
 import { parseBody } from "../validate.js";
 
 export const publicGameRoutes: FastifyPluginAsync<{ config: AppConfig }> = async (app, opts) => {
   const { config } = opts;
+
+  async function clientGameServerUrl(request: { headers: Record<string, string | string[] | undefined> }) {
+    return browserReachableUrl(await getGameServerUrl(), request);
+  }
 
   /** Token for the global Colyseus lobby (presence + live chat relay). */
   app.get("/api/lobby/session", async (request) => {
@@ -28,7 +33,7 @@ export const publicGameRoutes: FastifyPluginAsync<{ config: AppConfig }> = async
       gameSlug: "lobby",
     });
     return {
-      serverUrl: await getGameServerUrl(),
+      serverUrl: await clientGameServerUrl(request),
       gameToken,
     };
   });
@@ -100,7 +105,11 @@ export const publicGameRoutes: FastifyPluginAsync<{ config: AppConfig }> = async
         })(),
       },
       // custom-server games talk to the admin-configured WebSocket URL.
-      serverUrl: useCustom && customServerUrl ? customServerUrl : await getGameServerUrl(),
+      // Built-in Colyseus URL rewrites loopback → LAN Host when needed.
+      serverUrl:
+        useCustom && customServerUrl
+          ? browserReachableUrl(customServerUrl, request)
+          : await clientGameServerUrl(request),
       customServer: useCustom,
       crossOriginIsolated: Boolean(manifest.crossOriginIsolated),
       gameToken,

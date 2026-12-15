@@ -1,4 +1,4 @@
-import type { FastifyPluginAsync } from "fastify";
+import type { FastifyPluginAsync, FastifyRequest } from "fastify";
 import { createReadStream } from "node:fs";
 import { access, stat } from "node:fs/promises";
 import path from "node:path";
@@ -7,7 +7,27 @@ import { HttpError } from "../errors.js";
 import { mimeForGameFile } from "../games/allowed.js";
 import { versionDir } from "../games/store.js";
 import { getPrisma } from "../prisma.js";
+import { browserProto, isLoopbackHostname } from "../public-host.js";
 import { getGameFilesOrigin } from "../settings.js";
+
+/**
+ * CSP origin for sandboxed game iframes (opaque origin → cannot use 'self').
+ * Prefer the browser Host (LAN IP / nginx) when Admin still has 127.0.0.1 saved.
+ */
+async function gameFilesCspOrigin(request: FastifyRequest): Promise<string> {
+  const configured = (await getGameFilesOrigin()).replace(/\/$/, "");
+  try {
+    const url = new URL(configured);
+    if (!isLoopbackHostname(url.hostname)) return configured;
+  } catch {
+    /* fall through */
+  }
+  const host = String(request.headers["x-forwarded-host"] || request.headers.host || "")
+    .split(",")[0]
+    ?.trim();
+  if (host) return `${browserProto(request, "http")}://${host}`;
+  return configured || "http://127.0.0.1:3000";
+}
 
 /**
  * Serve extracted game packages.
@@ -65,8 +85,8 @@ export const gameFileRoutes: FastifyPluginAsync<{ config: AppConfig }> = async (
     }
 
     // Sandboxed iframes without allow-same-origin get an opaque origin, so CSP
-    // 'self' would block scripts/assets from this host. Pin the real origin instead.
-    const origin = await getGameFilesOrigin();
+    // 'self' would block scripts/assets from this host. Pin the browser-facing origin.
+    const origin = await gameFilesCspOrigin(request);
     const connectExtra = game.customServerUrl
       ? ` ${game.customServerUrl} ${game.customServerUrl.replace(/^http/, "ws")}`
       : "";

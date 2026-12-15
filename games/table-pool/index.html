@@ -11,7 +11,7 @@
       <header class="bar">
         <div>
           <h1>Table Pool</h1>
-          <p id="status" class="status" role="status">Loading…</p>
+          <p id="status" class="status" role="status">Loading the felt…</p>
         </div>
         <div class="turn-card" id="turnCard">
           <span class="who" id="whoLabel">You</span>
@@ -20,26 +20,84 @@
       </header>
 
       <div class="table-wrap">
-        <canvas id="table" width="880" height="440" aria-label="Pool table"></canvas>
-        <p id="hint" class="hint">Drag from the cue ball to aim and set power.</p>
+        <canvas id="table" width="900" height="460" aria-label="Pool table"></canvas>
+        <div class="tray-panel" aria-label="Pocketed balls">
+          <div class="tray-col">
+            <span class="tray-label" id="solidsLabel">Solids</span>
+            <div id="solidsTray" class="pocket-tray"></div>
+          </div>
+          <div class="tray-col tray-eight">
+            <span class="tray-label">8</span>
+            <div id="eightTray" class="pocket-tray"></div>
+          </div>
+          <div class="tray-col">
+            <span class="tray-label" id="stripesLabel">Stripes</span>
+            <div id="stripesTray" class="pocket-tray"></div>
+          </div>
+        </div>
+        <p id="hint" class="hint">Aim with the pad or ← → · set power · Strike (Space). Drag on the cue still works.</p>
       </div>
+
+      <section class="shot-pad" id="shotPad" aria-label="Shot controls">
+        <div class="aim-cluster">
+          <span class="pad-label">Aim</span>
+          <div class="aim-row">
+            <button type="button" id="aimLeftBig" class="pad-btn" title="Aim left (hold)">⟪</button>
+            <button type="button" id="aimLeft" class="pad-btn" title="Nudge left">‹</button>
+            <div class="aim-readout" id="aimReadout">0°</div>
+            <button type="button" id="aimRight" class="pad-btn" title="Nudge right">›</button>
+            <button type="button" id="aimRightBig" class="pad-btn" title="Aim right (hold)">⟫</button>
+          </div>
+        </div>
+        <div class="power-cluster">
+          <label class="pad-label" for="powerSlider">Power <span id="powerReadout">55%</span></label>
+          <input id="powerSlider" type="range" min="12" max="100" step="1" value="55" />
+          <div class="power-btns">
+            <button type="button" id="powerDown" class="pad-btn ghost-pad">−</button>
+            <button type="button" id="powerUp" class="pad-btn ghost-pad">+</button>
+          </div>
+        </div>
+        <button type="button" id="strikeBtn" class="strike-btn">Strike</button>
+      </section>
 
       <details class="options" id="options">
         <summary>Table options</summary>
         <div class="opt-grid">
           <label>Sensitivity
-            <input id="sens" type="range" min="0.5" max="2" step="0.1" value="1" />
+            <input id="sens" type="range" min="0.5" max="2" step="0.1" value="1.2" />
           </label>
           <label>Cue
             <select id="cueSel">
               <option value="maple">Maple</option>
               <option value="ebony">Ebony</option>
-              <option value="neon">Neon</option>
-              <option value="gold">Gold tip</option>
+              <option value="neon">Neon pulse</option>
+              <option value="gold" selected>Gold tip</option>
+              <option value="flame">Flame thrower</option>
+              <option value="ice">Ice shard</option>
+              <option value="plasma">Plasma arc</option>
+              <option value="void">Void ember</option>
+              <option value="thunder">Thunder bolt</option>
+            </select>
+          </label>
+          <label>Ball skin
+            <select id="ballSkin">
+              <option value="classic" selected>Classic gloss</option>
+              <option value="chrome">Chrome</option>
+              <option value="magma">Magma</option>
+              <option value="frost">Frost</option>
+              <option value="galaxy">Galaxy</option>
+            </select>
+          </label>
+          <label>Aim guide
+            <select id="guideSel">
+              <option value="full" selected>Full (line + ghost)</option>
+              <option value="line">Line only</option>
+              <option value="off">Off</option>
             </select>
           </label>
           <label>Felt
             <select id="feltSel">
+              <option value="#0f7a45" selected>Arcade green</option>
               <option value="#1a6b45">Classic green</option>
               <option value="#1e4d8c">Tournament blue</option>
               <option value="#6b1a3a">Wine red</option>

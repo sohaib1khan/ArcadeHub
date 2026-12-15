@@ -1,0 +1,82 @@
+# Example nginx front door for ArcadeHub (HTTP → HTTPS on a public host).
+# App container:        127.0.0.1:3000  (or docker published APP_PORT)
+# Game server (Colyseus): 127.0.0.1:2567
+#
+# After this is live, in ArcadeHub Admin → Settings set:
+#   Public URL:        https://arcade.example.com
+#   Game-files origin: https://arcade.example.com
+#   Game server URL:   https://gs.arcade.example.com
+# And in .env: COOKIE_SECURE=true  then  docker compose up -d
+#
+# Replace arcade.example.com / gs.arcade.example.com with your domains.
+# Certbot / your ACME flow should issue certs for both names.
+
+upstream arcadehub_app {
+    server 127.0.0.1:3000;
+    keepalive 32;
+}
+
+upstream arcadehub_games {
+    server 127.0.0.1:2567;
+    keepalive 32;
+}
+
+# --- Web app + API + game iframes -------------------------------------------
+server {
+    listen 80;
+    listen [::]:80;
+    server_name arcade.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name arcade.example.com;
+
+    # ssl_certificate     /etc/letsencrypt/live/arcade.example.com/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/arcade.example.com/privkey.pem;
+
+    client_max_body_size 220m;
+
+    location / {
+        proxy_pass http://arcadehub_app;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_read_timeout 120s;
+    }
+}
+
+# --- Colyseus (matchmaking HTTP + WebSocket) --------------------------------
+server {
+    listen 80;
+    listen [::]:80;
+    server_name gs.arcade.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name gs.arcade.example.com;
+
+    # ssl_certificate     /etc/letsencrypt/live/gs.arcade.example.com/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/gs.arcade.example.com/privkey.pem;
+
+    location / {
+        proxy_pass http://arcadehub_games;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}

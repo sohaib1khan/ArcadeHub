@@ -23,7 +23,25 @@
 
   /** @type {import('/sdk/arcade-sdk.js').default extends { init: () => Promise<infer C> } ? C : null} */
   let arcade = null;
-  let highScore = Number(localStorage.getItem(HS_KEY)) || 0;
+
+  function readHighScore() {
+    try {
+      return Number(localStorage.getItem(HS_KEY)) || 0;
+    } catch {
+      // Opaque sandbox iframes block storage access.
+      return 0;
+    }
+  }
+
+  function writeHighScore(value) {
+    try {
+      localStorage.setItem(HS_KEY, String(value));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  let highScore = readHighScore();
 
   const input = {
     left: false,
@@ -173,8 +191,8 @@
     overlay.classList.remove("active");
     overlay.hidden = true;
     hudEl.hidden = false;
-    touchLayer.hidden = false;
-    touchLayer.setAttribute("aria-hidden", "false");
+    if (touchLayer) touchLayer.hidden = false;
+    touchLayer?.setAttribute("aria-hidden", "false");
     resetStage(stage);
     statusEl.textContent = `Stage ${stage} — rescue Kit! ←→ move · Space jump`;
     arcade?.setStatus(`Barrel Ascent STG ${stage}`);
@@ -191,7 +209,7 @@
     overlay.hidden = false;
     overlay.classList.add("active");
     hudEl.hidden = true;
-    touchLayer.hidden = true;
+    if (touchLayer) touchLayer.hidden = true;
     statusEl.textContent = arcade ? `Hi, ${arcade.player.displayName}.` : "Arcade solo climb.";
   }
 
@@ -231,7 +249,7 @@
     state.score += Math.round(n * mult);
     if (state.score > highScore) {
       highScore = state.score;
-      localStorage.setItem(HS_KEY, String(highScore));
+      writeHighScore(highScore);
       if (arcade && state.mode === "play") {
         arcade.submitScore(highScore).catch(() => undefined);
       }
@@ -305,7 +323,7 @@
     screenResult.hidden = false;
     overlay.hidden = false;
     overlay.classList.add("active");
-    touchLayer.hidden = true;
+    if (touchLayer) touchLayer.hidden = true;
     if (!state.submitted && arcade) {
       state.submitted = true;
       arcade.submitScore(state.score).catch(() => undefined);
@@ -325,7 +343,7 @@
       screenResult.hidden = false;
       overlay.hidden = false;
       overlay.classList.add("active");
-      touchLayer.hidden = true;
+      if (touchLayer) touchLayer.hidden = true;
       if (!state.submitted && arcade) {
         state.submitted = true;
         arcade.submitScore(state.score).catch(() => undefined);
@@ -340,7 +358,7 @@
       screenResult.hidden = false;
       overlay.hidden = false;
       overlay.classList.add("active");
-      touchLayer.hidden = true;
+      if (touchLayer) touchLayer.hidden = true;
       if (!state.submitted && arcade) {
         state.submitted = true;
         arcade.submitScore(state.score).catch(() => undefined);
@@ -807,6 +825,7 @@
     });
     window.addEventListener("keyup", (e) => setKey(e.key.toLowerCase(), false));
 
+    if (!touchLayer) return;
     for (const btn of touchLayer.querySelectorAll("[data-act]")) {
       const act = btn.getAttribute("data-act");
       const press = (on) => {
@@ -854,17 +873,32 @@
   }
 
   function boot() {
-    bindInput();
-    bindUI();
-    updateHud();
-    showMenu();
-    overlay.hidden = false;
-    overlay.classList.add("active");
-    statusEl.textContent = "Tap Play to climb.";
-    // Always expose touch pads — iframe keyboard focus is unreliable.
-    touchLayer.hidden = false;
-    touchLayer.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(loop);
+    try {
+      bindInput();
+      bindUI();
+      updateHud();
+      showMenu();
+      overlay.hidden = false;
+      overlay.classList.add("active");
+      statusEl.textContent = "Tap Play to climb.";
+      // Always expose touch pads — iframe keyboard focus is unreliable.
+      if (touchLayer) {
+        touchLayer.hidden = false;
+        touchLayer.setAttribute("aria-hidden", "false");
+      }
+      requestAnimationFrame(loop);
+    } catch (err) {
+      console.error("[barrel-ascent] boot failed", err);
+      statusEl.textContent = "Tap Play to climb.";
+      try {
+        bindUI();
+        showMenu();
+        overlay.hidden = false;
+        overlay.classList.add("active");
+      } catch {
+        /* ignore */
+      }
+    }
 
     void (async () => {
       try {

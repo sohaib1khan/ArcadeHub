@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Night Grid</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="bar">
+        <div>
+          <h1>Night Grid</h1>
+          <p id="status" class="status" role="status">Loading neon streets…</p>
+        </div>
+        <div class="hud" aria-live="polite">
+          <span id="hudCash" class="cash">$0</span>
+          <span id="hudHeat" class="heat">Heat 0</span>
+          <span id="hudMode" class="mode">On foot</span>
+          <span id="hudPlayers">1 online</span>
+        </div>
+      </header>
+
+      <div class="stage-wrap">
+        <canvas id="view" width="1100" height="640" aria-label="Night Grid 3D city"></canvas>
+        <div id="prompt" class="prompt" hidden>Press E to enter car</div>
+        <div class="cam-hud" role="group" aria-label="Camera zoom">
+          <button type="button" id="zoomOut" title="Zoom out">Zoom −</button>
+          <button type="button" id="zoomIn" title="Zoom in">Zoom +</button>
+          <button type="button" id="camReset" title="Reset camera">Reset cam</button>
+        </div>
+        <div id="touch" class="touch" aria-label="Touch controls">
+          <button type="button" data-act="left" class="pad">◀</button>
+          <button type="button" data-act="right" class="pad">▶</button>
+          <button type="button" data-act="up" class="pad">▲</button>
+          <button type="button" data-act="down" class="pad">▼</button>
+          <button type="button" data-act="enter" class="pad act">E</button>
+          <button type="button" data-act="horn" class="pad">H</button>
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-row">
+        <input id="chatInput" type="text" maxlength="80" placeholder="Say something on the radio…" autocomplete="off" />
+        <button type="submit">Send</button>
+        <button type="button" id="exitBtn" class="ghost">Exit</button>
+      </form>
+      <p class="hint">
+        Third-person view · WASD walk/drive · E enter or exit car · H horn · Zoom +/− ·
+        green crates = cash · yellow beacons = jobs · pink NPCs walk the sidewalks
+      </p>
+    </main>
+    <script src="/sdk/arcade-sdk.js"></script>
+    <script src="/sdk/arcade-audio.js"></script>
+    <script src="/sdk/three.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

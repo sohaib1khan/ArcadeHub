@@ -714,6 +714,7 @@ export const LOBBY_ROOM_NAME = "arcade_lobby";
 export const CONNECT_FOUR_ROOM = "connect_four";
 export const CHECKERS_ROOM = "checkers";
 export const CHESS_ROOM = "chess";
+export const NEST_SIEGE_ROOM = "nest_siege";
 
 export const gameTokenPayloadSchema = z.object({
   userId: z.string().min(1),
@@ -854,3 +855,9 @@ export type {
   MissionsFile,
   QuestProgressState,
 } from "./quest/missions.js";
+
+export {
+  NIGHT_GRID_ROOM,
+  NIGHT_GRID_SLUG,
+  NIGHT_GRID_WORLD,
+} from "./city/night-grid.js";

@@ -7,6 +7,8 @@ import {
   ECHO_ROOM_NAME,
   LOBBY_ROOM_NAME,
   NEON_BRAWL_ROOM,
+  NEST_SIEGE_ROOM,
+  NIGHT_GRID_ROOM,
   QUEST_TOWN_ROOM,
   healthResponseSchema,
 } from "@arcadehub/shared";
@@ -16,6 +18,8 @@ import { ConnectFourRoom } from "./rooms/ConnectFourRoom.js";
 import { EchoRoom } from "./rooms/EchoRoom.js";
 import { LobbyRoom } from "./rooms/LobbyRoom.js";
 import { NeonBrawlRoom } from "./rooms/NeonBrawlRoom.js";
+import { NestSiegeRoom } from "./rooms/NestSiegeRoom.js";
+import { NightGridRoom } from "./rooms/NightGridRoom.js";
 import { QuestTownRoom } from "./rooms/QuestTownRoom.js";
 
 const port = readPort(process.env.PORT, 2567);
@@ -31,7 +35,9 @@ const server = defineServer({
     [CHECKERS_ROOM]: defineRoom(CheckersRoom).filterBy(["code"]),
     [CHESS_ROOM]: defineRoom(ChessRoom).filterBy(["code"]),
     [NEON_BRAWL_ROOM]: defineRoom(NeonBrawlRoom).filterBy(["code"]),
+    [NEST_SIEGE_ROOM]: defineRoom(NestSiegeRoom).filterBy(["code"]),
     [QUEST_TOWN_ROOM]: defineRoom(QuestTownRoom),
+    [NIGHT_GRID_ROOM]: defineRoom(NightGridRoom),
   },
   routes: createRouter({
     health: createEndpoint("/health", { method: "GET" }, async () => {

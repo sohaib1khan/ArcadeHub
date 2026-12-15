@@ -34,6 +34,8 @@ services:
       PORT: "3000"
       DATA_DIR: /data
       WEB_ROOT: /app/web
+      # Plain HTTP (LAN / local) needs false. Behind HTTPS nginx, set COOKIE_SECURE=true in .env.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
       # Passed as separate fields so a password can contain symbols.
       # The app never prints these.
       PGHOST: postgres
@@ -43,6 +45,8 @@ services:
       PGDATABASE: ${POSTGRES_DB:-arcadehub}
     volumes:
       - arcade_data:/data
+    # Bound on all interfaces so phones/PCs on your LAN can use http://<host-ip>:3000
+    # (Postgres stays on 127.0.0.1 only). Put nginx in front for public HTTPS.
     ports:
       - "${APP_PORT:-3000}:3000"
     depends_on:

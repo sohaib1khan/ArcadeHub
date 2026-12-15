@@ -31,7 +31,12 @@ import { setupRoutes } from "./routes/setup.js";
 import { signupRoutes } from "./routes/signup.js";
 import { ensureSecrets } from "./secrets.js";
 import { loadAuthFromRequest } from "./session.js";
-import { getGameFilesOrigin, isSetupComplete, setSettingsDataDir } from "./settings.js";
+import { connectSrcForGameServerUrl } from "./public-host.js";
+import { getGameFilesOrigin, getGameServerUrl, isSetupComplete, setSettingsDataDir } from "./settings.js";
+
+/** Flat CSP connect-src extras (helmet callbacks must return a single string each). */
+let cachedConnectHttp = "http://127.0.0.1:2567";
+let cachedConnectWs = "ws://127.0.0.1:2567";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const builtinAvatarRoot = path.resolve(here, "../assets/avatars/builtin");
@@ -49,16 +54,19 @@ export async function buildApp(config: AppConfig) {
   setSettingsDataDir(config.dataDir);
   const secrets = await ensureSecrets(config.dataDir);
 
-  // Helmet CSP callbacks are sync, so we keep a short-lived cache of the iframe origin.
+  // Helmet CSP callbacks are sync, so we keep a short-lived cache of origins.
   let cachedGameFilesOrigin = "http://127.0.0.1:3000";
-  const refreshGameFilesOrigin = async () => {
+  const refreshPublicOrigins = async () => {
     try {
       cachedGameFilesOrigin = await getGameFilesOrigin();
+      const extras = connectSrcForGameServerUrl(await getGameServerUrl());
+      cachedConnectHttp = extras[0] ?? cachedConnectHttp;
+      cachedConnectWs = extras[1] ?? cachedConnectWs;
     } catch {
       // Keep the last known value.
     }
   };
-  await refreshGameFilesOrigin();
+  await refreshPublicOrigins();
 
   const app = Fastify({
     trustProxy: true,
@@ -101,8 +109,12 @@ export async function buildApp(config: AppConfig) {
     });
   });
 
+  // Plain HTTP / LAN must NOT send upgrade-insecure-requests or HSTS — browsers would
+  // force https://192.168.x.x and the page stays blank (curl still works on http).
+  // Turn both on only when COOKIE_SECURE=true (HTTPS reverse proxy).
   await app.register(helmet, {
     contentSecurityPolicy: {
+      useDefaults: true,
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
@@ -110,14 +122,28 @@ export async function buildApp(config: AppConfig) {
         imgSrc: ["'self'", "data:", "blob:"],
         mediaSrc: ["'self'", "blob:"],
         fontSrc: ["'self'"],
-        connectSrc: ["'self'", "ws:", "wss:", "http://127.0.0.1:2567", "ws://127.0.0.1:2567"],
-        // Game iframes are allowed from the configured game-files origin (often same host).
+        // Colyseus may be on :2567 (LAN IP) or a public nginx host.
+        connectSrc: [
+          "'self'",
+          "ws:",
+          "wss:",
+          "http:",
+          "https:",
+          () => cachedConnectHttp,
+          () => cachedConnectWs,
+        ],
+        // Game iframes: same origin + configured game-files origin.
         frameSrc: ["'self'", () => cachedGameFilesOrigin],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         formAction: ["'self'"],
+        // Explicit null disables Helmet's default upgrade-insecure-requests.
+        upgradeInsecureRequests: config.cookieSecure ? [] : null,
       },
     },
+    hsts: config.cookieSecure
+      ? { maxAge: 31536000, includeSubDomains: true }
+      : false,
     crossOriginEmbedderPolicy: false,
   });
 
@@ -138,7 +164,7 @@ export async function buildApp(config: AppConfig) {
     request.auth = await loadAuthFromRequest(config, request);
     if (Date.now() - lastOriginRefresh > 15_000) {
       lastOriginRefresh = Date.now();
-      await refreshGameFilesOrigin();
+      await refreshPublicOrigins();
     }
   });
 

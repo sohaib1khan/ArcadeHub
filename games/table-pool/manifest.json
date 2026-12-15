@@ -1,39 +1,49 @@
 {
   "slug": "table-pool",
   "name": "Table Pool",
-  "version": "1.1.1",
-  "description": "Pool with table options \u2014 sensitivity, cue skins, felt colors, 7/10/15 ball racks, and clear turn status vs the rack bot.",
+  "version": "1.6.2",
+  "description": "Arcade 8-ball with a shot pad (aim / power / strike), keyboard controls, realistic fouls, aim guides, and themed cues/skins.",
   "category": "arcade",
   "players": {
     "min": 1,
-    "max": 1
+    "max": 2
   },
-  "multiplayer": "none",
+  "multiplayer": "local",
   "supportsTouch": true,
   "orientation": "landscape",
   "controls": [
     {
-      "action": "Aim / power",
-      "keyboard": "Drag from cue ball",
-      "touch": "Drag from cue ball"
+      "action": "Aim",
+      "keyboard": "← → or A/D (Shift = faster) · or aim pad buttons",
+      "touch": "Aim pad ⟪ ‹ › ⟫ or drag cue"
     },
     {
-      "action": "Options",
-      "keyboard": "Open Table options",
+      "action": "Power / strike",
+      "keyboard": "↑ ↓ or W/S for power · Space/Enter to strike",
+      "touch": "Power slider + Strike button"
+    },
+    {
+      "action": "Cosmetics",
+      "keyboard": "Table options → Cue / Ball skin / Aim guide",
+      "touch": "Same"
+    },
+    {
+      "action": "Mode",
+      "keyboard": "Cycle Solo / VS Bot / Local 2P",
       "touch": "Same"
     }
   ],
   "hasAI": true,
   "sdkVersion": "1",
-  "howTo": "Drag backward from the white cue ball to aim; longer pull = more power.\nOpen Table options for sensitivity, cue style, felt color, and rack size (7 / 10 / 15).\nSolo: clear every object ball. VS Bot: sink a ball to keep your turn \u2014 miss and the bot shoots.\nThe turn card shows whose shot it is and the pocket tally.",
+  "howTo": "Break with an open table. First legally pocketed object ball assigns Solids or Stripes.\nYou must hit a legal ball first (your set, or the 8 only after yours are gone). Wrong ball first / no contact / no rail = foul, turn over.\nPocket the 8 before clearing your set = LOSS. Scratch on the 8 = LOSS. Clear your set, then pocket the 8 = WIN.\nOnly hitting the 8 (without pocketing it) while you still have balls is a foul — not a loss.\nAim guides and cue/ball skins are in Table options.",
   "resources": [
     {
-      "title": "Pool (cue sports) \u2014 Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Pool_(cue_sports)",
+      "title": "Eight-ball — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eight-ball",
       "kind": "rules"
     },
     {
-      "title": "How to Play Pool \u2014 YouTube",
+      "title": "How to Play Pool — YouTube",
       "url": "https://www.youtube.com/watch?v=wVlqeZ2q0z4",
       "kind": "video"
     }

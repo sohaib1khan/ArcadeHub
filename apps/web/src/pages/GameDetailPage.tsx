@@ -45,9 +45,11 @@ export function GameDetailPage() {
 
   const signedIn = user?.status === "active";
   const boardGame = game.multiplayer === "turn-based";
-  const realtime = game.multiplayer === "realtime" || game.multiplayer === "local";
-  const sharedWorld = game.slug === "quest-town";
-  const modePicker = (boardGame || realtime) && !sharedWorld;
+  const localMp = game.multiplayer === "local";
+  const realtime = game.multiplayer === "realtime";
+  const sharedWorld = game.slug === "quest-town" || game.slug === "night-grid";
+  const modePicker = (boardGame || realtime || localMp) && !sharedWorld;
+  const enterLabel = game.slug === "night-grid" ? "Enter city" : "Enter town";
 
   return (
     <div className="page">
@@ -108,8 +110,22 @@ export function GameDetailPage() {
             </Link>
           ) : sharedWorld ? (
             <Link className="btn btn-primary" to={`/play/${game.slug}`}>
-              Enter town
+              {enterLabel}
             </Link>
+          ) : localMp ? (
+            <>
+              <Link className="btn btn-primary" to={`/play/${game.slug}?mode=solo`}>
+                Solo
+              </Link>
+              {game.hasAI ? (
+                <Link className="btn btn-primary" to={`/play/${game.slug}?mode=ai`}>
+                  vs Computer
+                </Link>
+              ) : null}
+              <Link className="btn btn-primary" to={`/play/${game.slug}?mode=local`}>
+                Local 2P
+              </Link>
+            </>
           ) : modePicker ? (
             <>
               {game.hasAI ? (

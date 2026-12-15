@@ -168,7 +168,7 @@ export function AdminSettingsPage() {
               onChange={(event) =>
                 setSettings({ ...settings, gameServerUrl: event.target.value })
               }
-              hint="Browser-reachable Colyseus URL (e.g. http://127.0.0.1:2567)."
+              hint="Browser-reachable Colyseus URL. LAN: leave http://127.0.0.1:2567 (auto-rewrites to your LAN IP). Behind nginx: use the public WS URL (e.g. https://gs.example.com)."
               required
             />
             <SelectField

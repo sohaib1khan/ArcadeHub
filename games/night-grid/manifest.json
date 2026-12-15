@@ -1,0 +1,41 @@
+{
+  "slug": "night-grid",
+  "name": "Night Grid",
+  "version": "1.2.2",
+  "description": "Third-person neon city sandbox — dense towers, sidewalk NPCs, parked rides, cash jobs, and shared streets for up to 16 players.",
+  "category": "adventure",
+  "players": {
+    "min": 1,
+    "max": 16
+  },
+  "multiplayer": "realtime",
+  "serverRoom": "night_grid",
+  "supportsTouch": true,
+  "orientation": "landscape",
+  "controls": [
+    {
+      "action": "Move / steer",
+      "keyboard": "WASD or arrows",
+      "touch": "Virtual pad"
+    },
+    {
+      "action": "Enter / exit vehicle",
+      "keyboard": "E or Space",
+      "touch": "E button"
+    },
+    {
+      "action": "Camera zoom",
+      "keyboard": "Zoom + / − buttons",
+      "touch": "Same"
+    },
+    {
+      "action": "Horn (in car)",
+      "keyboard": "H",
+      "touch": "H button"
+    }
+  ],
+  "hasAI": false,
+  "sdkVersion": "1",
+  "howTo": "Third-person 3D city. Walk with WASD. Press E near a parked car to jack it (raises heat). Press E again to get out and walk.\nCash crates are green cubes. Yellow beacons are jobs.\nGrid Patrol chases when heat is high. Use Zoom +/− if the view feels small.\nUp to 16 players share the city. Original ArcadeHub title.",
+  "resources": []
+}

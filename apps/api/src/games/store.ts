@@ -8,10 +8,30 @@ import type { Game, GameVersion, Prisma } from "@prisma/client";
 import { mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import type AdmZip from "adm-zip";
+import { isLoopbackHostname } from "../public-host.js";
 import { getPrisma } from "../prisma.js";
 import { getGameFilesOrigin, getSiteName, isPublicDemoEnabled } from "../settings.js";
 
 const MAX_VERSIONS = 3;
+
+/**
+ * Build the asset base for a game version.
+ * Loopback origins become relative `/game-files/...` so LAN IP browsing
+ * (http://192.168.x.x:3000) is not stuck with http://127.0.0.1 thumbnails
+ * that CSP img-src 'self' blocks.
+ */
+export function gameFilesBaseUrl(origin: string, slug: string, version: string): string {
+  const pathPart = `/game-files/${slug}/${version}`;
+  const trimmed = (origin || "").replace(/\/$/, "");
+  if (!trimmed) return pathPart;
+  try {
+    const url = new URL(trimmed);
+    if (isLoopbackHostname(url.hostname)) return pathPart;
+    return `${trimmed}${pathPart}`;
+  } catch {
+    return pathPart;
+  }
+}
 
 export function gamesRoot(dataDir: string): string {
   return path.join(dataDir, "games");
@@ -51,7 +71,7 @@ export function toPublicGame(
   demoName: string | null = null,
 ): PublicGame {
   const manifest = asManifest(game.manifestJson);
-  const base = `${origin.replace(/\/$/, "")}/game-files/${game.slug}/${game.activeVersion}`;
+  const base = gameFilesBaseUrl(origin, game.slug, game.activeVersion);
   return {
     id: game.id,
     slug: game.slug,
@@ -69,7 +89,7 @@ export function toPublicGame(
     controls: manifest.controls,
     hasAI: manifest.hasAI,
     // Query bump when art changes so browsers don't keep flat-color stubs.
-    thumbnailUrl: `${base}/thumbnail.png?v=art3`,
+    thumbnailUrl: `${base}/thumbnail.png?v=art4`,
     demoUrl: demoName ? `${base}/${demoName}` : null,
     playPath: `/play/${game.slug}`,
     howTo: manifest.howTo ?? null,

@@ -75,6 +75,7 @@ ensure_thumbnail harbor-isles 26 110 150
 ensure_thumbnail wonder-duel 176 120 48
 ensure_thumbnail mosaic-plaza 32 130 180
 ensure_thumbnail twin-cockpit 18 36 72
+ensure_thumbnail night-grid 40 20 70
 
 pack_one snake
 pack_one brick-breaker
@@ -103,6 +104,7 @@ pack_one harbor-isles
 pack_one wonder-duel
 pack_one mosaic-plaza
 pack_one twin-cockpit
+pack_one night-grid
 # hello-game / godot-hello are SDK samples — archived from the catalog on boot.
 
 echo "First-party packages in $OUT_DIR"
