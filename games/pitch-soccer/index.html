@@ -9,7 +9,10 @@
   <body>
     <main class="shell">
       <header class="bar">
-        <h1>Pitch Soccer</h1>
+        <div>
+          <h1>Pitch Soccer</h1>
+          <p id="roundHud" class="round-hud">Round 1 · Best of 3</p>
+        </div>
         <p id="hud" class="hud">You 0 — 0 AI · 1:30</p>
       </header>
       <div class="play-wrap">
@@ -19,8 +22,61 @@
         </div>
         <button type="button" id="kickBtn" class="kick-btn">Kick</button>
         <button type="button" id="boostBtn" class="boost-btn">Boost</button>
+        <div id="banner" class="banner" hidden></div>
       </div>
+
+      <details class="options" id="options">
+        <summary>Match options</summary>
+        <div class="opt-grid">
+          <label>
+            Mode
+            <select id="modeSel">
+              <option value="ai" selected>VS AI</option>
+              <option value="local">Local 2P</option>
+            </select>
+          </label>
+          <label>
+            Series
+            <select id="seriesSel">
+              <option value="1">Single round</option>
+              <option value="3" selected>Best of 3</option>
+              <option value="5">Best of 5</option>
+            </select>
+          </label>
+          <label>
+            Goals to win round
+            <select id="goalsSel">
+              <option value="1">First to 1</option>
+              <option value="2" selected>First to 2</option>
+              <option value="3">First to 3</option>
+            </select>
+          </label>
+          <label>
+            Round clock
+            <select id="clockSel">
+              <option value="45">45 sec</option>
+              <option value="60" selected>60 sec</option>
+              <option value="90">90 sec</option>
+              <option value="120">120 sec</option>
+            </select>
+          </label>
+          <label class="team-field">
+            Your / P1 team
+            <input id="team1Input" type="text" maxlength="22" value="Blue Blasters" autocomplete="off" />
+          </label>
+          <label class="team-field">
+            AI / P2 team
+            <input id="team2Input" type="text" maxlength="22" value="Red Rockets" autocomplete="off" />
+          </label>
+          <div class="opt-actions">
+            <button type="button" id="randomTeamsBtn" class="opt-btn">Random funny teams</button>
+            <button type="button" id="applyOptsBtn" class="opt-btn primary">Apply &amp; kick off</button>
+          </div>
+        </div>
+      </details>
+
       <div class="actions">
+        <button type="button" id="modeBtn" class="action ghost">Mode: VS AI</button>
         <button type="button" id="newBtn" class="action ghost">New Match</button>
         <button type="button" id="exitBtn" class="action">Exit</button>
       </div>
