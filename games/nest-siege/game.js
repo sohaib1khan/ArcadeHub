@@ -1698,6 +1698,17 @@
   document.getElementById("menuBtn").addEventListener("click", showMenu);
   readyBtn.addEventListener("click", () => arcade?.sendToRoom("ready"));
   resignBtn.addEventListener("click", () => arcade?.sendToRoom("resign"));
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    if (playMode === "online") {
+      statusEl.textContent = "Online sieges restart from the lobby.";
+      return;
+    }
+    hidePanels();
+    overlay.hidden = true;
+    if (playMode === "local") startLocal();
+    else if (playMode === "ai") startAi();
+    else startSolo();
+  });
   document.getElementById("againBtn").addEventListener("click", () => {
     hidePanels();
     overlay.hidden = true;

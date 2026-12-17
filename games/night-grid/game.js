@@ -977,6 +977,24 @@
     chatInput.value = "";
     sfx("click");
   });
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    if (me.mode === "car" && me.carId != null) {
+      const car = cars.find((c) => c.id === me.carId);
+      if (car) car.takenBy = null;
+    }
+    me.x = 12 * TILE + TILE / 2;
+    me.z = 12 * TILE + TILE / 2;
+    me.mode = "foot";
+    me.carId = null;
+    me.cash = 0;
+    me.heat = 0;
+    me.heatCool = 0;
+    me.angle = 0;
+    localFoot.visible = true;
+    localCar.visible = false;
+    flash("Run restarted.");
+    syncHud();
+  });
   document.getElementById("exitBtn").addEventListener("click", () => arcade?.exit());
 
   buildCity();

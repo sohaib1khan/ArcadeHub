@@ -5,6 +5,7 @@
   const hud = document.getElementById("hud");
   const status = document.getElementById("status");
   const pauseBtn = document.getElementById("pauseBtn");
+  const restartBtn = document.getElementById("restartBtn");
   const exitBtn = document.getElementById("exitBtn");
 
   const CELL = 24;
@@ -51,6 +52,26 @@
     const cur = pending || dir;
     if (cur.x + nx === 0 && cur.y + ny === 0) return;
     pending = { x: nx, y: ny };
+  }
+
+  function resetGame() {
+    snake = [
+      { x: 8, y: 10 },
+      { x: 7, y: 10 },
+      { x: 6, y: 10 },
+    ];
+    dir = { x: 1, y: 0 };
+    pending = null;
+    food = spawnFood();
+    score = 0;
+    alive = true;
+    paused = false;
+    submitted = false;
+    tickMs = 140;
+    last = 0;
+    hud.textContent = "Score 0";
+    pauseBtn.textContent = "Pause";
+    status.textContent = arcade ? `Restarted — go, ${arcade.player.displayName}!` : "Restarted.";
   }
 
   function gameOver() {
@@ -161,5 +182,6 @@
     paused = !paused;
     pauseBtn.textContent = paused ? "Resume" : "Pause";
   });
+  restartBtn.addEventListener("click", resetGame);
   exitBtn.addEventListener("click", () => arcade?.exit());
 })();

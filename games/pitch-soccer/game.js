@@ -26,8 +26,17 @@
   let arcade = null;
   const W = canvas.width;
   const H = canvas.height;
-  const GOAL_W = 190;
+  let GOAL_W = 190;
   const PAD = 16;
+
+  const ROUND_RULES = [
+    { id: "classic", name: "Classic clash", blurb: "Standard rules — play it clean." },
+    { id: "turbo", name: "Turbo turf", blurb: "Everyone moves faster!" },
+    { id: "power", name: "Power surge", blurb: "Boost recharges twice as fast." },
+    { id: "golden", name: "Golden goal", blurb: "First goal wins the round." },
+    { id: "needle", name: "Needle goals", blurb: "Goals shrink — aim true!" },
+    { id: "party", name: "Party kicks", blurb: "SUPER kicks cost less boost." },
+  ];
 
   const FUNNY_TEAMS = [
     "Butter Kickers",
@@ -155,6 +164,10 @@
   let over = false;
   let betweenRounds = false;
   let submitted = false;
+  let roundRule = ROUND_RULES[0];
+  let roundTimer = null;
+  let turboMul = 1;
+  let goalsThisRound = goalsToWinRound;
   const keys = Object.create(null);
   const joy = { active: false, dx: 0, dy: 0 };
   let pauseGoal = 0;
@@ -200,7 +213,9 @@
       seriesBestOf === 1
         ? `Rnd ${roundNum}`
         : `Rnd ${roundNum}/${seriesBestOf} · Series ${roundsP1}–${roundsP2}`;
-    if (roundHud) roundHud.textContent = `${series} · First to ${goalsToWinRound}`;
+    if (roundHud) {
+      roundHud.textContent = `${series} · ${roundRule.name} · First to ${goalsThisRound}`;
+    }
     hud.textContent = `${team1} ${scoreP1} — ${scoreP2} ${team2} · ${formatTime(timeLeft)} · BOOST ${Math.floor(p1.boost)}%${
       mode === "local" ? ` · P2 ${Math.floor(p2.boost)}%` : ""
     }`;
@@ -262,11 +277,27 @@
     e.y = Math.max(minY, Math.min(maxY, e.y));
   }
 
+  function clearRoundTimer() {
+    if (roundTimer != null) {
+      clearTimeout(roundTimer);
+      roundTimer = null;
+    }
+  }
+
+  function applyRoundRule(n) {
+    roundRule = ROUND_RULES[(Math.max(1, n) - 1) % ROUND_RULES.length];
+    GOAL_W = roundRule.id === "needle" ? 118 : 190;
+    turboMul = roundRule.id === "turbo" ? 1.28 : 1;
+    goalsThisRound = roundRule.id === "golden" ? 1 : goalsToWinRound;
+  }
+
   function resetKickoff(toP1) {
     ball.x = W / 2;
     ball.y = H / 2;
-    ball.vx = (Math.random() - 0.5) * 1.0;
-    ball.vy = toP1 ? 2.2 : -2.2;
+    // Rest the ball on the spot — a rolling kickoff used to slide into the open goal.
+    ball.vx = 0;
+    ball.vy = 0;
+    void toP1;
     ball.trail.length = 0;
     p1.x = W / 2;
     p1.y = H * 0.74;
@@ -286,7 +317,7 @@
     keeperBot.x = W / 2;
     keeperBot.y = H - 48;
     keeperBot.vx = keeperBot.vy = 0;
-    pauseGoal = 40;
+    pauseGoal = 55;
     aiKickCd = 40;
     powerKick = null;
     shake = 0;
@@ -295,11 +326,13 @@
   }
 
   function startRound(isFirst) {
+    clearRoundTimer();
     betweenRounds = false;
     over = false;
     scoreP1 = 0;
     scoreP2 = 0;
     timeLeft = matchSec;
+    applyRoundRule(roundNum);
     p1.boost = 100;
     p2.boost = 100;
     sparks.length = 0;
@@ -317,12 +350,13 @@
       : `Round ${roundNum} — ${team1} vs ${team2}. ${tip}`;
     showBanner(
       isFirst ? "KICKOFF" : `ROUND ${roundNum}`,
-      `${team1} vs ${team2} · First to ${goalsToWinRound}`,
-      1.8,
+      `${roundRule.name}: ${roundRule.blurb}`,
+      2.1,
     );
   }
 
   function endSeries(msg) {
+    clearRoundTimer();
     over = true;
     betweenRounds = false;
     status.textContent = msg;
@@ -355,17 +389,21 @@
     );
 
     if (roundsP1 >= need || roundsP2 >= need || (seriesBestOf === 1 && winner !== 0) || roundNum >= seriesBestOf) {
-      window.setTimeout(() => {
+      clearRoundTimer();
+      roundTimer = window.setTimeout(() => {
+        roundTimer = null;
         if (roundsP1 > roundsP2) endSeries(`${team1} win the series ${roundsP1}–${roundsP2}!`);
         else if (roundsP2 > roundsP1) endSeries(`${team2} win the series ${roundsP2}–${roundsP1}!`);
         else if (seriesBestOf === 1 && winner === 1) endSeries(`${team1} win!`);
         else if (seriesBestOf === 1 && winner === 2) endSeries(`${team2} win!`);
-        else endSeries(`Series tied ${roundsP1}–${roundsP2}. Rematch?`);
+        else endSeries(`Series tied ${roundsP1}–${roundsP2}. Hit Restart for a rematch.`);
       }, 1200);
       return;
     }
 
-    window.setTimeout(() => {
+    clearRoundTimer();
+    roundTimer = window.setTimeout(() => {
+      roundTimer = null;
       if (over) return;
       roundNum += 1;
       startRound(false);
@@ -410,7 +448,7 @@
     }
     updateHud();
 
-    if (scoreP1 >= goalsToWinRound || scoreP2 >= goalsToWinRound) {
+    if (scoreP1 >= goalsThisRound || scoreP2 >= goalsThisRound) {
       finishRound(scoreP1 > scoreP2 ? 1 : 2);
       return;
     }
@@ -514,7 +552,7 @@
 
     if (wantPower && player.boost > 18) {
       firePowerKick(player, aim, 16 + Math.min(6, player.boost / 20));
-      player.boost = Math.max(0, player.boost - 28);
+      player.boost = Math.max(0, player.boost - (roundRule.id === "party" ? 16 : 28));
       player.boosting = false;
       updateHud();
       return;
@@ -674,7 +712,7 @@
       player.boost = Math.max(0, player.boost - 1.05);
       if (player.boost <= 0) player.boosting = false;
     } else {
-      player.boost = Math.min(100, player.boost + 0.2);
+      player.boost = Math.min(100, player.boost + (roundRule.id === "power" ? 0.42 : 0.2));
     }
     if (player.boostFlash > 0) player.boostFlash -= 1;
     if (player.kickT > 0) player.kickT -= 0.016;
@@ -691,7 +729,7 @@
   }
 
   function drivePlayer(player, mx, my) {
-    const sprint = player.boosting ? 2.0 : 1;
+    const sprint = (player.boosting ? 2.0 : 1) * turboMul;
     if (mx || my) {
       const len = Math.hypot(mx, my) || 1;
       player.x += (mx / len) * player.speed * sprint;
@@ -720,8 +758,8 @@
 
   function aiKeepers() {
     const trackX = Math.max(GOAL_W / 2 + 28, Math.min(W - GOAL_W / 2 - 28, ball.x));
-    moveEntity(keeperTop, trackX, 48, keeperTop.speed);
-    if (mode === "local") moveEntity(keeperBot, trackX, H - 48, keeperBot.speed);
+    moveEntity(keeperTop, trackX, 48, keeperTop.speed * turboMul);
+    moveEntity(keeperBot, trackX, H - 48, keeperBot.speed * (mode === "local" ? 1 : 0.82) * turboMul);
 
     if (aiKickCd < 12) {
       const dTop = Math.hypot(ball.x - keeperTop.x, ball.y - keeperTop.y);
@@ -731,14 +769,12 @@
         keeperTop.kickT = 0.16;
         aiKickCd = 40;
       }
-      if (mode === "local") {
-        const dBot = Math.hypot(ball.x - keeperBot.x, ball.y - keeperBot.y);
-        if (dBot < keeperBot.r + ball.r + 10) {
-          ball.vx += (Math.random() - 0.5) * 3.5;
-          ball.vy -= 6.2;
-          keeperBot.kickT = 0.16;
-          aiKickCd = 40;
-        }
+      const dBot = Math.hypot(ball.x - keeperBot.x, ball.y - keeperBot.y);
+      if (dBot < keeperBot.r + ball.r + 10) {
+        ball.vx += (Math.random() - 0.5) * 3.5;
+        ball.vy -= 6.2;
+        keeperBot.kickT = 0.16;
+        aiKickCd = 40;
       }
     }
   }
@@ -849,15 +885,13 @@
     separateBodies(p1, p2);
     separateBodies(p1, keeperTop);
     separateBodies(p2, keeperTop);
-    if (mode === "local") {
-      separateBodies(p1, keeperBot);
-      separateBodies(p2, keeperBot);
-    }
+    separateBodies(p1, keeperBot);
+    separateBodies(p2, keeperBot);
 
     bumpBall(p1, p1.boosting ? 4.5 : 2.4);
     bumpBall(p2, mode === "local" && p2.boosting ? 4.5 : 2.5);
     bumpBall(keeperTop, 2.9);
-    if (mode === "local") bumpBall(keeperBot, 2.9);
+    bumpBall(keeperBot, 2.9);
 
     clampEntity(p1, p1.r + 24, H - p1.r - PAD);
     clampEntity(p2, p2.r + PAD, H - p2.r - (mode === "local" ? 24 : PAD));
@@ -891,7 +925,7 @@
   function tickTimer(now) {
     const dt = (now - lastTick) / 1000;
     lastTick = now;
-    if (!over && !betweenRounds && pauseGoal <= 0) {
+    if (!over && !betweenRounds && pauseGoal <= 0 && bannerT <= 0) {
       timeLeft -= dt;
       if (timeLeft <= 0) {
         timeLeft = 0;
@@ -904,15 +938,70 @@
     requestAnimationFrame(tickTimer);
   }
 
+  function drawCrowdBand(x, y, w, h, seed) {
+    ctx.fillStyle = "#1a2430";
+    ctx.fillRect(x, y, w, h);
+    for (let i = 0; i < Math.floor(w / 7); i += 1) {
+      const px = x + 3 + i * 7;
+      const py = y + 3 + ((i * 13 + seed) % Math.max(4, h - 8));
+      const hue = (i * 47 + seed * 19) % 360;
+      ctx.fillStyle = `hsl(${hue},70%,62%)`;
+      ctx.fillRect(px, py, 4, 4);
+    }
+  }
+
   function drawPitch() {
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#1f7a3d");
-    g.addColorStop(1, "#145a2c");
-    ctx.fillStyle = g;
+    // Night stadium bowl
+    ctx.fillStyle = "#07110c";
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(255,255,255,0.035)";
-    for (let y = 0; y < H; y += 36) ctx.fillRect(0, y, W, 18);
-    ctx.strokeStyle = "rgba(232,244,234,0.85)";
+    drawCrowdBand(0, 0, W, 14, 3);
+    drawCrowdBand(0, H - 14, W, 14, 11);
+    drawCrowdBand(0, 14, 14, H - 28, 7);
+    drawCrowdBand(W - 14, 14, 14, H - 28, 17);
+
+    // Floodlight glow
+    const glow = ctx.createRadialGradient(W * 0.2, 40, 10, W * 0.2, 40, 220);
+    glow.addColorStop(0, "rgba(255,245,200,0.18)");
+    glow.addColorStop(1, "rgba(255,245,200,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    const glow2 = ctx.createRadialGradient(W * 0.8, 40, 10, W * 0.8, 40, 220);
+    glow2.addColorStop(0, "rgba(255,245,200,0.16)");
+    glow2.addColorStop(1, "rgba(255,245,200,0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#24924a");
+    g.addColorStop(0.5, "#1c7a3c");
+    g.addColorStop(1, "#156333");
+    ctx.fillStyle = g;
+    ctx.fillRect(PAD, PAD, W - PAD * 2, H - PAD * 2);
+
+    // Mowing stripes + subtle checker
+    for (let y = PAD; y < H - PAD; y += 36) {
+      ctx.fillStyle = "rgba(255,255,255,0.045)";
+      ctx.fillRect(PAD, y, W - PAD * 2, 18);
+    }
+    ctx.fillStyle = "rgba(0,0,0,0.04)";
+    for (let x = PAD; x < W - PAD; x += 48) {
+      for (let y = PAD; y < H - PAD; y += 48) {
+        if (((x + y) / 48) % 2 === 0) ctx.fillRect(x, y, 48, 48);
+      }
+    }
+
+    // Ad boards
+    ctx.fillStyle = "#123524";
+    ctx.fillRect(PAD, PAD - 2, W - PAD * 2, 8);
+    ctx.fillRect(PAD, H - PAD - 6, W - PAD * 2, 8);
+    ctx.fillStyle = "#ffe14d";
+    ctx.font = "bold 8px Trebuchet MS,sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("ARCADEHUB  ·  SUPER KICKS  ·  FUNNY CUP", W / 2, PAD + 4);
+    ctx.fillText(roundRule.name.toUpperCase(), W / 2, H - PAD);
+    ctx.textAlign = "left";
+
+    ctx.strokeStyle = "rgba(232,244,234,0.9)";
     ctx.lineWidth = 3;
     ctx.strokeRect(PAD, PAD, W - PAD * 2, H - PAD * 2);
     ctx.beginPath();
@@ -930,95 +1019,130 @@
     ctx.strokeRect(W / 2 - GOAL_W / 2 - 36, H - PAD - 70, GOAL_W + 72, 70);
     ctx.strokeRect(W / 2 - GOAL_W / 2 - 8, 4, GOAL_W + 16, 42);
     ctx.strokeRect(W / 2 - GOAL_W / 2 - 8, H - 46, GOAL_W + 16, 42);
-    ctx.fillStyle = "rgba(0,0,0,0.32)";
-    ctx.fillRect(W / 2 - GOAL_W / 2, 0, GOAL_W, 12);
-    ctx.fillRect(W / 2 - GOAL_W / 2, H - 12, GOAL_W, 12);
 
-    // Team name plates on goals
-    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    // Goal nets
+    ctx.fillStyle = "rgba(0,0,0,0.38)";
+    ctx.fillRect(W / 2 - GOAL_W / 2, 0, GOAL_W, 14);
+    ctx.fillRect(W / 2 - GOAL_W / 2, H - 14, GOAL_W, 14);
+    ctx.strokeStyle = "rgba(255,255,255,0.25)";
+    ctx.lineWidth = 1;
+    for (let x = W / 2 - GOAL_W / 2; x <= W / 2 + GOAL_W / 2; x += 10) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, 14);
+      ctx.moveTo(x, H - 14);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+
+    // Corner flags
+    for (const [fx, fy] of [
+      [PAD + 4, PAD + 4],
+      [W - PAD - 4, PAD + 4],
+      [PAD + 4, H - PAD - 4],
+      [W - PAD - 4, H - PAD - 4],
+    ]) {
+      ctx.strokeStyle = "#f0f5f1";
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(fx, fy - 12);
+      ctx.stroke();
+      ctx.fillStyle = "#ff5a5a";
+      ctx.beginPath();
+      ctx.moveTo(fx, fy - 12);
+      ctx.lineTo(fx + 9, fy - 9);
+      ctx.lineTo(fx, fy - 6);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
     ctx.font = "bold 13px Trebuchet MS,sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(team2, W / 2, 28);
-    ctx.fillText(team1, W / 2, H - 18);
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.fillText(team2, W / 2, 30);
+    ctx.fillText(team1, W / 2, H - 20);
     ctx.textAlign = "left";
   }
 
   /** Upright top-down body + facing wedge (no spinny sprites). */
   function drawCharacter(e) {
     const kick = Math.max(0, e.kickT || 0);
-    const scale = 1 + kick * 0.2;
+    const scale = 1.18 + kick * 0.18;
     const kit = e.kit || "blue";
     const jersey =
       kit === "red" ? "#e53935" : kit === "keeper" ? "#ffca28" : kit === "blue" ? "#1e88e5" : "#43a047";
-    const shorts = kit === "keeper" ? "#37474f" : "#111827";
+    const shorts = kit === "keeper" ? "#263238" : "#1b2430";
     const skin = "#f1c27d";
+    const lookX = Math.cos(e.facing) * 1.6;
+    const lookY = Math.sin(e.facing) * 1.2;
 
     ctx.save();
     ctx.translate(e.x, e.y);
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "rgba(0,0,0,0.28)";
+    ctx.fillStyle = "rgba(0,0,0,0.32)";
     ctx.beginPath();
-    ctx.ellipse(0, 10, e.r * 0.9, e.r * 0.35, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 14, 13, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Facing wedge
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    // Facing chevron stays readable without spinning the whole body.
+    ctx.fillStyle = "rgba(255,255,255,0.7)";
     ctx.beginPath();
-    ctx.moveTo(Math.cos(e.facing) * (e.r + 4), Math.sin(e.facing) * (e.r + 4));
-    ctx.lineTo(
-      Math.cos(e.facing + 2.4) * (e.r * 0.55),
-      Math.sin(e.facing + 2.4) * (e.r * 0.55),
-    );
-    ctx.lineTo(
-      Math.cos(e.facing - 2.4) * (e.r * 0.55),
-      Math.sin(e.facing - 2.4) * (e.r * 0.55),
-    );
+    ctx.moveTo(Math.cos(e.facing) * 20, Math.sin(e.facing) * 20);
+    ctx.lineTo(Math.cos(e.facing + 2.5) * 9, Math.sin(e.facing + 2.5) * 9);
+    ctx.lineTo(Math.cos(e.facing - 2.5) * 9, Math.sin(e.facing - 2.5) * 9);
     ctx.closePath();
     ctx.fill();
 
-    // Body circle (jersey)
+    // Legs
+    ctx.fillStyle = shorts;
+    ctx.fillRect(-7, 4, 5.5, 11 + kick * 3);
+    ctx.fillRect(1.5, 4 + kick * 4, 5.5, 11);
+    ctx.fillStyle = "#111";
+    ctx.fillRect(-8, 14 + kick * 3, 7, 3);
+    ctx.fillRect(1, 14, 7, 3);
+
+    // Jersey torso
     ctx.fillStyle = jersey;
     ctx.beginPath();
-    ctx.arc(0, 0, e.r * 0.92, 0, Math.PI * 2);
+    ctx.roundRect(-10, -8, 20, 16, 5);
     ctx.fill();
-    ctx.fillStyle = shorts;
-    ctx.beginPath();
-    ctx.arc(0, 5, e.r * 0.55, 0, Math.PI);
-    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.18)";
+    ctx.fillRect(-10, -8, 20, 4);
 
-    // Head
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 10px Trebuchet MS,sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(String(e.num || 9), 0, 3);
+
+    // Head stays upright
     ctx.fillStyle = skin;
     ctx.beginPath();
-    ctx.arc(0, -e.r * 0.35, 7.2, 0, Math.PI * 2);
+    ctx.arc(lookX * 0.3, -15, 8, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = e.hair || "#3e2723";
     ctx.beginPath();
-    ctx.arc(0, -e.r * 0.48, 6.8, Math.PI, 0);
+    ctx.arc(lookX * 0.3, -17, 7.6, Math.PI, 0);
     ctx.fill();
     ctx.fillStyle = "#111";
     ctx.beginPath();
-    ctx.arc(-2.2, -e.r * 0.35, 1.05, 0, Math.PI * 2);
-    ctx.arc(2.2, -e.r * 0.35, 1.05, 0, Math.PI * 2);
+    ctx.arc(-2.6 + lookX, -15 + lookY * 0.4, 1.2, 0, Math.PI * 2);
+    ctx.arc(2.6 + lookX, -15 + lookY * 0.4, 1.2, 0, Math.PI * 2);
     ctx.fill();
-
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
-    ctx.font = "bold 10px Trebuchet MS,sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(String(e.num || 9), 0, 6);
 
     if (kick > 0.05) {
       ctx.fillStyle = `rgba(255,230,120,${Math.min(1, kick * 2)})`;
       ctx.beginPath();
-      ctx.arc(Math.cos(e.facing) * 12, Math.sin(e.facing) * 12, 5, 0, Math.PI * 2);
+      ctx.arc(Math.cos(e.facing) * 14, Math.sin(e.facing) * 10 + 8, 5.5, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
 
-    ctx.fillStyle = "rgba(0,0,0,0.45)";
-    ctx.font = "bold 10px Trebuchet MS,sans-serif";
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.font = "bold 11px Trebuchet MS,sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(e.name || "", e.x, e.y + e.r + 13);
+    ctx.fillStyle = "#f4fff7";
+    ctx.fillText(e.name || "", e.x, e.y + e.r + 16);
     ctx.textAlign = "left";
   }
 
@@ -1093,7 +1217,7 @@
     drawPitch();
 
     drawCharacter(keeperTop);
-    if (mode === "local") drawCharacter(keeperBot);
+    drawCharacter(keeperBot);
     drawBoosted(p2);
     drawBoosted(p1);
 
@@ -1166,6 +1290,7 @@
   }
 
   function newMatch() {
+    clearRoundTimer();
     readOptionsFromUi();
     roundsP1 = 0;
     roundsP2 = 0;

@@ -1,7 +1,7 @@
 {
   "slug": "wonder-duel",
   "name": "Wonder Duel",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Draft cards from a 3D pyramid against a rival city. Race military, science, and civic paths, and raise original monuments before the third age ends.",
   "category": "board",
   "players": {

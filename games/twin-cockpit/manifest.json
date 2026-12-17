@@ -1,7 +1,7 @@
 {
   "slug": "twin-cockpit",
   "name": "Twin Cockpit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Share a 3D cockpit with an AI co-pilot. Place dice on the engines, wings, radio, and landing gear to bring the aircraft down at Harbor Field.",
   "category": "board",
   "players": {

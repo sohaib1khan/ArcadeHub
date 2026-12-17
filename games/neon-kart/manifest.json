@@ -1,7 +1,7 @@
 {
   "slug": "neon-kart",
   "name": "Neon Kart Rally",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Neon-soaked kart racing on a looping circuit. Auto-accel, drift for boost, grab powerups, beat three rivals over three laps.",
   "category": "arcade",
   "players": {

@@ -1,7 +1,7 @@
 {
   "slug": "go-fish",
   "name": "Go Fish",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Ask the CPU for ranks, draw from the pond, and collect books of four with slick card flips.",
   "category": "board",
   "players": {

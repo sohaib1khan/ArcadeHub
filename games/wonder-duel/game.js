@@ -935,6 +935,7 @@
   document.getElementById("howBackBtn").addEventListener("click", hideHow);
   document.getElementById("exitBtn").addEventListener("click", leave);
   document.getElementById("againBtn").addEventListener("click", startGame);
+  document.getElementById("restartBtn")?.addEventListener("click", startGame);
   document.getElementById("resultExit").addEventListener("click", leave);
 
   for (let step = -9; step <= 9; step += 1) {

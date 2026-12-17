@@ -1,7 +1,7 @@
 {
   "slug": "outbreak-unit",
   "name": "Outbreak Unit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Co-op disease response on a 3D city grid. Treat blight cubes with AI allies, raise beacons, and cure Rust, Tide, and Violet before outbreaks overrun Grayharbor.",
   "category": "board",
   "players": {

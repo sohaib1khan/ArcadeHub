@@ -8,6 +8,7 @@
   const readyRow = document.getElementById("readyRow");
   const readyBtn = document.getElementById("readyBtn");
   const resignBtn = document.getElementById("resignBtn");
+  const restartBtn = document.getElementById("restartBtn");
   const exitBtn = document.getElementById("exitBtn");
   const canvas = document.getElementById("board");
   const ctx = canvas.getContext("2d");
@@ -51,6 +52,10 @@
 
   readyBtn.addEventListener("click", () => arcade?.sendToRoom("ready"));
   resignBtn.addEventListener("click", () => arcade?.sendToRoom("resign"));
+  restartBtn.addEventListener("click", () => {
+    if (mode === "ai") startAi();
+    else status.textContent = "Restart works in vs Computer. Online matches use a new room.";
+  });
   exitBtn.addEventListener("click", () => arcade?.exit());
 
   canvas.addEventListener("pointermove", (event) => {

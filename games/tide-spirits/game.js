@@ -728,6 +728,7 @@
   $("howBackBtn").addEventListener("click", () => show(howFrom === "pause" ? "pause" : "menu"));
   $("resumeBtn").addEventListener("click", resume);
   $("restartBtn").addEventListener("click", () => { hideOverlay(); newGame(); });
+  $("restartLiveBtn")?.addEventListener("click", () => { hideOverlay(); newGame(); });
   $("againBtn").addEventListener("click", () => { hideOverlay(); newGame(); });
   function exitGame() {
     if (fx.arcade) fx.arcade.exit();

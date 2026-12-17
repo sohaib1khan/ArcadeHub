@@ -1,7 +1,7 @@
 {
   "slug": "court-tennis",
   "name": "Court Tennis",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Paddle tennis vs a working CPU \u2014 scoreboard UI, green court, serve/rally to seven.",
   "category": "arcade",
   "players": {

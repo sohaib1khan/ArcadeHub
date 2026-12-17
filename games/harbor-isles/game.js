@@ -1341,6 +1341,7 @@
     screenMenu.hidden = false;
   });
   document.getElementById("againBtn").addEventListener("click", () => startGame());
+  document.getElementById("restartBtn")?.addEventListener("click", () => startGame());
   document.getElementById("exitBtn").addEventListener("click", onExit);
   document.getElementById("resultExitBtn").addEventListener("click", onExit);
   window.addEventListener("resize", () => board?.resize());

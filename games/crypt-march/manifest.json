@@ -1,7 +1,7 @@
 {
   "slug": "crypt-march",
   "name": "Crypt March",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A three-room crypt crawl. Each turn play two action cards \u2014 top of the first, bottom of the second \u2014 while AI ally Cinderwick marches with Marrowblade.",
   "category": "adventure",
   "players": {

@@ -1081,6 +1081,7 @@
   $("howBackBtn").addEventListener("click", () => show(howFrom === "pause" ? "pause" : "menu"));
   $("resumeBtn").addEventListener("click", resume);
   $("restartBtn").addEventListener("click", () => { hideOverlay(); newGame(); });
+  $("restartLiveBtn")?.addEventListener("click", () => { hideOverlay(); newGame(); });
   $("againBtn").addEventListener("click", () => { hideOverlay(); newGame(); });
   $("nextBtn").addEventListener("click", () => {
     if (phase !== "cleared" || over) return;

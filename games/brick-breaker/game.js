@@ -5,6 +5,7 @@
   const hud = document.getElementById("hud");
   const status = document.getElementById("status");
   const pauseBtn = document.getElementById("pauseBtn");
+  const restartBtn = document.getElementById("restartBtn");
   const exitBtn = document.getElementById("exitBtn");
 
   let arcade = null;
@@ -50,6 +51,22 @@
     }
   }
   buildBricks();
+
+  function resetGame() {
+    score = 0;
+    lives = 3;
+    paused = false;
+    over = false;
+    submitted = false;
+    left = false;
+    right = false;
+    paddle.x = W / 2 - paddle.w / 2;
+    buildBricks();
+    resetBall();
+    updateHud();
+    pauseBtn.textContent = "Pause";
+    status.textContent = "Restarted — drag or arrows, click to launch.";
+  }
 
   function resetBall() {
     ball.x = paddle.x + paddle.w / 2;
@@ -206,5 +223,6 @@
     paused = !paused;
     pauseBtn.textContent = paused ? "Resume" : "Pause";
   });
+  restartBtn.addEventListener("click", resetGame);
   exitBtn.addEventListener("click", () => arcade?.exit());
 })();

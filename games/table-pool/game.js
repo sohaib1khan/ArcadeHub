@@ -283,7 +283,7 @@
     statusEl.classList.toggle("is-win", won);
     statusEl.classList.toggle("is-lose", !won);
     statusEl.dataset.headline = headline;
-    hintEl.textContent = "Reset Rack for a rematch.";
+    hintEl.textContent = "Restart for a rematch.";
     updateHud();
     if (humanWins && mode !== "local") {
       const cleared = p1Group ? 7 - remainingInGroup(p1Group) : removed.filter((r) => !r.isEight).length;

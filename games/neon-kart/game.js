@@ -544,6 +544,7 @@
 
   document.getElementById("raceBtn").addEventListener("click", () => resetRace());
   document.getElementById("restartBtn").addEventListener("click", () => resetRace());
+  document.getElementById("liveRestartBtn")?.addEventListener("click", () => resetRace());
   document.getElementById("resumeBtn").addEventListener("click", () => {
     if (phase === "pause") {
       phase = "race";

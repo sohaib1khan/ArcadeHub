@@ -488,6 +488,7 @@
   menuBtn.addEventListener("click", () => openMenu());
   resumeBtn.addEventListener("click", closeMenu);
   newBtn.addEventListener("click", newGame);
+  document.getElementById("restartLiveBtn")?.addEventListener("click", newGame);
   howBtn.addEventListener("click", () => howPanel.classList.toggle("hidden"));
   exitBtn.addEventListener("click", () => arcade?.exit());
 })();

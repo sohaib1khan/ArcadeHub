@@ -696,6 +696,7 @@
   summonBtn.addEventListener("click", () => summonSelected());
   attackBtn.addEventListener("click", () => playerAttack());
   endBtn.addEventListener("click", () => endYourTurn());
+  document.getElementById("restartBtn")?.addEventListener("click", () => startDuel());
   menuBtn.addEventListener("click", () => {
     busy = false;
     setPhase("menu");

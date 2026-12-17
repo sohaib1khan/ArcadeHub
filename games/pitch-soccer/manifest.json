@@ -1,8 +1,8 @@
 {
   "slug": "pitch-soccer",
   "name": "Pitch Soccer",
-  "version": "1.4.0",
-  "description": "Round-based character soccer with funny team names, match options, SUPER kicks, VS AI or Local 2P.",
+  "version": "1.5.0",
+  "description": "Night-stadium soccer with restart, rotating round rules, funny team names, keepers, SUPER kicks, VS AI or Local 2P.",
   "category": "arcade",
   "players": {
     "min": 1,
@@ -30,7 +30,7 @@
   ],
   "hasAI": true,
   "sdkVersion": "1",
-  "howTo": "Open Match options to set VS AI or Local 2P, Best of 1/3/5 rounds, goals to win a round, and round clock.\nName your teams or tap Random funny teams, then Apply & kick off.\nWin rounds to take the series. Kick near the ball; Boost+Kick for SUPER shots.\nCharacters stay upright — a wedge shows facing. Corner traps auto-unstick.",
+  "howTo": "Open Match options to set VS AI or Local 2P, Best of 1/3/5 rounds, goals to win a round, and round clock.\nName your teams or tap Random funny teams, then Apply & kick off. Restart resets the whole series.\nEach round can twist the rules: turbo turf, power surge, golden goal, needle goals, or party kicks.\nKickoff leaves the ball still on the spot. Both ends have keepers. Characters stay upright.\nKick near the ball; Boost+Kick for SUPER shots. Corner traps auto-unstick.",
   "resources": [
     {
       "title": "Association football — Wikipedia",

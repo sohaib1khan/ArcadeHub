@@ -35,11 +35,11 @@ h1 {
   text-transform: uppercase;
 }
 .round-hud {
-  margin: 0.2rem 0 0;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #9ed9b0;
-  letter-spacing: 0.04em;
+  margin: 0.28rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #d7ffb0;
+  letter-spacing: 0.03em;
 }
 .hud { margin: 0; font-weight: 800; color: var(--sky); text-align: right; max-width: 28rem; }
 .play-wrap { position: relative; width: 100%; }

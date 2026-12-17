@@ -1,7 +1,7 @@
 {
   "slug": "chess",
   "name": "Chess",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Classic chess with a wood-board look (no castling/en passant). Play vs AI or online.",
   "category": "board",
   "players": {

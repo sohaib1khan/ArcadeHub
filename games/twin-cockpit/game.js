@@ -755,6 +755,7 @@
   document.getElementById("howBackBtn").addEventListener("click", hideHow);
   document.getElementById("exitBtn").addEventListener("click", leave);
   document.getElementById("againBtn").addEventListener("click", startFlight);
+  document.getElementById("restartBtn")?.addEventListener("click", startFlight);
   document.getElementById("resultExit").addEventListener("click", leave);
 
   buildScene();

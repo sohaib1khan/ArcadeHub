@@ -1,7 +1,7 @@
 {
   "slug": "mosaic-plaza",
   "name": "Mosaic Plaza",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Draft colorful tiles from 3D factories, fill pattern rows, and snap them onto a plaza wall against a rival artisan.",
   "category": "board",
   "players": {

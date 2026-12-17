@@ -1,7 +1,7 @@
 {
   "slug": "word-signal",
   "name": "Word Signal",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A 5\u00d75 grid of signal tiles. Your ally sends a one-word clue and a count. Flip the matching tiles before the Echo rival does. The black Shadow tile ends the run.",
   "category": "board",
   "players": {

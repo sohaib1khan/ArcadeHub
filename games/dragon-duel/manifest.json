@@ -1,7 +1,7 @@
 {
   "slug": "dragon-duel",
   "name": "Dragon Duel",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Original Gate Card duel vs AI — summon monsters, battle ATK/DEF, then watch an automatic destroy sequence when Life Points hit zero.",
   "category": "adventure",
   "players": {

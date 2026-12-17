@@ -1,7 +1,7 @@
 {
   "slug": "uno-duel",
   "name": "UNO Duel",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Fast UNO-style duel vs AI. Match colors and numbers, play action cards, empty your hand first.",
   "category": "board",
   "players": {

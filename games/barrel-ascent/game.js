@@ -866,6 +866,8 @@
     });
     on("exitBtn", () => arcade?.exit());
     on("resumeBtn", resumeGame);
+    on("restartBtn", () => startGame(1));
+    on("restartBtnPause", () => startGame(1));
     on("pauseMenuBtn", showMenu);
     on("nextBtn", () => startGame(2));
     on("againBtn", () => startGame(1));

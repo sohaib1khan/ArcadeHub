@@ -1,7 +1,7 @@
 {
   "slug": "card-clash",
   "name": "Card Clash",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Animated high-card War. Flip, clash, and claim the pile vs the house.",
   "category": "arcade",
   "players": {

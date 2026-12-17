@@ -1,7 +1,7 @@
 {
   "slug": "table-pool",
   "name": "Table Pool",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Arcade 8-ball with a shot pad (aim / power / strike), keyboard controls, realistic fouls, aim guides, and themed cues/skins.",
   "category": "arcade",
   "players": {

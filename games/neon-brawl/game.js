@@ -18,6 +18,7 @@
   const ctx = canvas.getContext("2d");
   const touch = document.getElementById("touch");
   const readyBtn = document.getElementById("readyBtn");
+  const restartBtn = document.getElementById("restartBtn");
   const exitBtn = document.getElementById("exitBtn");
   const codeInput = document.getElementById("codeInput");
 
@@ -99,6 +100,14 @@
     if (!online) return;
     if (match?.phase === "match_end") arcade?.sendToRoom("rematch");
     else arcade?.sendToRoom("ready", { fighterId: p1Id });
+  });
+  restartBtn.addEventListener("click", () => {
+    if (mode === "ai" || mode === "local") {
+      cancelLoop();
+      startLocal(mode);
+      return;
+    }
+    status.textContent = "Restart is for vs Computer and Local 2-Player.";
   });
   exitBtn.addEventListener("click", () => {
     cancelLoop();
